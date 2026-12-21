@@ -10,9 +10,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m pip install -r requirements-dev.txt -r requirements-dsp-lab.txt
       - run: python scripts/build.py --native --toolchain gcc
-      - run: cmake -S . -B build && cmake --build build && ctest --test-dir build --output-on-failure
+      - run: cmake -S . -B build -DDSPLab_DIR="$(python -c 'from dsp_lab.cpp import cmake_dir; print(cmake_dir())')" && cmake --build build && ctest --test-dir build --output-on-failure
+      - run: python comparison/candidate_baseline.py --candidate plugins/TalkForge/build/native/talkforge.so --output measurements/ci-candidate
       - run: .sdk-tools/host_sim plugins/TalkForge/build/native/talkforge.so test --seconds 2 --block 32
       - run: .sdk-tools/host_sim 'plugins/TalkForge Send/build/native/talkforge-send.so' test --seconds 2 --block 512
       - uses: actions/upload-artifact@v4
@@ -26,7 +27,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python -m pip install -r requirements-dev.txt ziglang==0.13.0
+      - run: python -m pip install -r requirements-dev.txt -r requirements-dsp-lab.txt ziglang==0.13.0
       - run: ZIG=$(command -v python) python scripts/build.py
       - run: python tools/package.py plugins/TalkForge --out artifacts
       - run: python tools/package.py 'plugins/TalkForge Send' --out artifacts

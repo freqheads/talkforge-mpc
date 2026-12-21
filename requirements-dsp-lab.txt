@@ -1,0 +1,2 @@
+# Immutable published runtime and experiment infrastructure; reference hosting optional.
+freqheads-dsp-lab[analysis,host] @ git+https://github.com/freqheads/dsp-lab.git@f906814e050092c38eed96af452b7ef5feb0c67e

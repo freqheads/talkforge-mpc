@@ -7,3 +7,5 @@
 artifacts/
 upload-*.json
 plugins/*/skins/
+measurements/
+.venv/

@@ -1,70 +1,62 @@
-# FreqHeads TalkForge
+# FreqHeads TalkForge 0.2 — Voice Resynthesis
 
-Two MPC standalone insert effects: **TalkForge** receives a voice from **TalkForge Send** and combines it with the instrument audio on its own track. The design targets the DigiTech Talker's six-program workflow with a FreqHeads touchscreen interface.
+TalkForge is moving from a Talker-style routing skeleton to an **OVox-inspired voice synthesizer** for MPC standalone. This version adds working experimental audio processing and six native touch pages. **It is not yet a sonic match for Waves OVox.** Measurements and missing features are described in [the comparison guide](docs/DSP_LAB.md).
 
-**Version 0.1.0 is a UI, routing, and DSP skeleton. It is not a faithful-sounding Talker emulation yet.** All six modes currently call the same simple diagnostic envelope follower. The deeper shaping controls save and recall their values and reach `EngineSettings`, but their audio algorithms are intentionally unimplemented. The source separates these stages so they can be developed and compared with original hardware independently.
+![Main](docs/design/resynth-main.png)
 
-![TalkForge Main](docs/design/talkforge-main.png)
+## Six pages
 
-## The two plugins
-
-| Plugin | Insert location | Role |
-| --- | --- | --- |
-| TalkForge Send | Vocal / microphone audio track | Sends a mono voice signal to one of eight shared voice buses. Local track output can be Mute or Thru; Mute leaves the send active. |
-| TalkForge | Instrument / guitar / synth audio track | Receives the matching voice bus and uses this track's stereo audio as the carrier. Outputs the processed result. |
-
-1. Put TalkForge Send on the vocal track, set **Destination → Bus 1**, and keep **Track Output → Mute** if the dry vocal should be inaudible.
-2. Put TalkForge on the instrument track. In **CONF**, select **Voice Receive → Bus 1**.
-3. Select **NuVo, NuWah, TazMania, TalkBox, Alien, or AutoTalk** from the Main page's program dropdown. These are stable mode identities and built-in programs; their distinct original DSP behaviors are still TODO.
-4. Set Mic In, Instrument In, and Effect Out. Watch connection status, the input meters, waveform envelopes, and voice frequency-band levels.
-
-The two plugins must run in the **same host process**, at the same sample rate. This initial transport is Linux/POSIX only. One sender owns each bus; a second reports **Bus busy**. Multiple receivers can listen independently. The queue is nonblocking; callback order can add a block of voice delay, and the system does not yet provide sample-accurate cross-track alignment or plugin delay compensation. Live playback and offline/export scheduling must be checked on an MPC before production use.
-
-## Interface
-
-The skins are native, parameter-bound MPC JSON layouts at **1280 × 628** inside the MPC's own header/footer. They follow the mockups' brushed-metal/amber design with the **actual supplied FreqHeads logo**, not the generated waveform wordmark. Controls are real film-strip knobs/faders, single-tap dropdown menus, native menu/value editors, Q-Link assignments, conditional disabled panels, and audio-driven telemetry. There is **no bypass control and no FX tab or FX parameters**.
-
-| Page | Controls |
+| Page | Purpose |
 | --- | --- |
-| MAIN | Program dropdown; Mic In; Instrument In; Effect Out; input meters and band activity |
-| VOICE | Optional conditioning enable, high-pass, gate threshold, attack, release; voice envelope |
-| CARRIER | Local track input; optional pre-shaping enable, low cut, high cut, drive, tone; carrier envelope |
-| FORMANT | Optional shaping enable, shift, spectral tilt, emphasis, smoothing; neutral response guide |
-| CONF | Voice bus, connection status, local instrument source, missing-voice behavior |
-| Send / SEND | Destination bus, connection, send level, local Mute/Thru, send spectrum |
-| Send / SETUP | Destination/status and routing guidance |
+| MAIN | Voice/note/carrier routing; two resynthesis layers, each with tune, formant and gain; live voice-band activity |
+| VOICE | Voice gain, high-pass, gate, pitch confidence threshold, attack/release, consonant blend and glide |
+| SYNTH | Two PolyBLEP carriers: sine, triangle, saw, pulse; fine tune, pulse width, pan and transpose |
+| NOTES | Voice, fixed or MIDI note source; Auto MIDI override; root, scale, chord and free-running arpeggiator |
+| MOD | Analysis focus/Q/speed, voice dynamics, sine LFO and voice-envelope formant modulation |
+| MIX | Dry voice, dry carrier, resynth and output levels; layer levels, optional Send bus and external carrier gain |
 
-All optional stages default **off**. Their parameters are editable when enabled, but remain DSP hooks in this skeleton. The response guide is a placeholder until formant DSP exists; the meters, scope envelopes and spectrum derive from actual input samples. A waveform display shows 32 amplitude-envelope bins, not a full-resolution oscilloscope. Meter refresh, touchscreen gestures, Q-Link navigation and exact appearance still require a real-device check; the SDK preview is an approximation.
+The UI adapts OVox's twin processing panels, pink/mauve layer colors and central voice activity to the MPC's 1280 × 628 content region. It uses original generated artwork and the supplied FreqHeads logo. Native parameter binding, overlays and four-control Q-Link groups remain functional; there is no plugin bypass or separate FX tab. Text is at least 22 px. Hardware touchscreen testing is outstanding.
 
-## Build and test
+## Start with one plugin
 
-Requires Linux, a C++17 compiler, Python 3.9+ and the packages in `requirements-dev.txt`. The clean-room MPC SDK subset is vendored, so no proprietary firmware or Steinberg SDK is required.
+Insert **TalkForge on a vocal audio track**. MAIN defaults to **Voice Input: Track**, **Note Source: Voice**, **Synth Input: Internal**. Voice pitch drives two internal synth layers, and a 32-band analysis/synthesis stage transfers the vocal spectrum onto them. Start with the Vocal Resynth program; adjust Tune and Formant independently on the two sides.
+
+For a separate instrument carrier, put **TalkForge Send on the voice track**, set its output to Mute, and select its bus on TalkForge MIX. Set Voice Input to Send Bus and Synth Input to Track. The Send transport remains a same-process Linux shared-memory prototype; live/offline scheduling must be qualified on MPC. It is not supported for cross-process hosts or the macOS native developer preview.
+
+External MIDI is accepted by the effect wrapper, with sample-offset note events, last-held-note priority, note-off fallback and all-notes-off. The bundled SDK documents that MPC does not currently send MIDI to effect slots, so use Voice or Fixed notes on standalone; MIDI/Auto MIDI override is available to hosts that deliver those events. No MIDI output or VST3 wrapper is included.
+
+## Build
+
+Requires Python 3.9+, C++17 and the pinned DSP Lab runtime. Linux is the supported native integration-test platform. DSP Lab supplies the shared C++ filters, envelopes and FFT, plus the experiment harness. Compiled MPC plugins need no Python or DSP Lab installation.
 
 ```sh
-python3 -m pip install -r requirements-dev.txt
-python3 scripts/build.py --native --toolchain gcc
-python3 scripts/test.py
+python3 -m venv .venv
+.venv/bin/pip install -r requirements-dev.txt -r requirements-dsp-lab.txt
+.venv/bin/python scripts/build.py --native --toolchain gcc
+cmake -S . -B build -DDSPLab_DIR="$(.venv/bin/python -c 'from dsp_lab.cpp import cmake_dir; print(cmake_dir())')"
+cmake --build build
+ctest --test-dir build --output-on-failure
 ```
 
-Native builds are for tests and previews; they are **not MPC install packages**. With Zig available, build the standalone ARM32 and ARM64 libraries:
+For MPC ARM32 and ARM64 packages:
 
 ```sh
-python3 -m pip install ziglang==0.13.0
-ZIG=$(command -v python3) python3 scripts/build.py
-python3 tools/package.py plugins/TalkForge --out artifacts
-python3 tools/package.py 'plugins/TalkForge Send' --out artifacts
+.venv/bin/pip install ziglang==0.13.0
+ZIG=$(pwd)/.venv/bin/python .venv/bin/python scripts/build.py
+.venv/bin/python tools/package.py plugins/TalkForge --out artifacts
+.venv/bin/python tools/package.py 'plugins/TalkForge Send' --out artifacts
 ```
 
-The GitHub Actions workflow runs native integration tests and builds both standalone packages. It does not deploy anything. No desktop VST3 wrapper is included in this skeleton.
+GitHub Actions builds native tests, previews, and both ARM packages. Native `.dylib`/`.so` developer builds are not MPC install packages. On this Mac the Command Line Tools require `CPLUS_INCLUDE_PATH=/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1` for compilation. Use the current SDK path on another installation.
 
-## Install an ARM package
+Copy both packaged plugin folders to `VST2 Plugins` on an MPC drive; MPC OS 3.10.1+ and external plugin support are required. Do not replace a production/live installation before device qualification.
 
-Copy both `FreqHeads - VST - ...` folders into `VST2 Plugins` on an MPC drive. Requires **MPC OS 3.10.1+** and **Preferences → Enhancements (Beta) → Enable Enhancements and External Plugin Support**. Then load each as an insert effect on the appropriate track. Save and reload a project and verify routing and automation before relying on it.
+## Scope and compatibility
 
-Both effect manifests include MPC Sample Knob FX mappings (requires firmware 1.4.0+ and Custom Plug-In Support). Its limited Knob FX slot/routing workflow has **not been validated with this two-plugin architecture**; Sample compatibility is not claimed.
+The 0.1 parameter indices and plugin IDs are retained. Old Talker mode and optional-shaping IDs are reserved but hidden; their old diagnostic behaviors have been replaced. Existing projects can load, **but will sound different**. Keep a 0.1 package if reproducing an old project matters. Six factory programs now demonstrate the new resynthesis engine.
 
-## Development
+Not implemented: Waves ORS, IR character filters, full oscillator-shape surfaces, unison, eight-note custom maps, tempo sync, four modulation sequencers, ADSRs, vocal pitch correction, EQ/effect racks, or an output limiter. The current consonant path is a high-frequency blend rather than OVox's sibilance detector. The monophonic pitch tracker covers approximately 65–1000 Hz and has a 2048-input-sample observation window; filter phase and voice-bus scheduling also affect response. No MPC CPU or latency acceptance has been established.
 
-See [architecture](docs/architecture.md), [DSP roadmap](docs/dsp-roadmap.md), [validation](docs/validation.md), and the complete stable parameter inventories in `plugins/*/parameters.json`. Change parameter definitions in `scripts/define_parameters.py`; preserve existing IDs and indices after release. Rebuild skins using `scripts/generate_skins.py`. Never use a rendered preview as a baked UI background.
+See [runtime design](docs/RUNTIME_DSP.md), [comparison setup](docs/DSP_LAB.md), [UI design](docs/UI_REDESIGN.md) and [roadmap](docs/dsp-roadmap.md). The recommendation is to retain **TalkForge**; [naming rationale](docs/NAMING.md) records alternatives.
 
-SDK code is MIT licensed with its original notices retained. New code is MIT licensed. FreqHeads brand assets remain FreqHeads property; they are not included in the software license grant. DigiTech, Talker, MPC, Akai Professional, and VST are their respective owners' trademarks. This project is not affiliated with or endorsed by DigiTech.
+New code and the clean-room SDK subset are MIT licensed, with original notices retained. FreqHeads artwork is FreqHeads property. Waves, OVox, MPC, Akai and VST are their owners' trademarks. This project is independent of Waves and includes no Waves binaries, artwork or presets.

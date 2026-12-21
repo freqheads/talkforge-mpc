@@ -1141,5 +1141,420 @@
     "unit": "",
     "decimals": 3,
     "telemetry": true
+  },
+  {
+    "id": "voice_source",
+    "name": "Voice Input",
+    "kind": "choice",
+    "choices": [
+      "Track",
+      "Send Bus"
+    ],
+    "default": 0
+  },
+  {
+    "id": "synth_source",
+    "name": "Synth Input",
+    "kind": "choice",
+    "choices": [
+      "Internal",
+      "Track"
+    ],
+    "default": 0
+  },
+  {
+    "id": "note_source",
+    "name": "Note Source",
+    "kind": "choice",
+    "choices": [
+      "Voice",
+      "Fixed",
+      "MIDI",
+      "Auto"
+    ],
+    "default": 0
+  },
+  {
+    "id": "fixed_note",
+    "name": "Fixed Note",
+    "kind": "float",
+    "min": 36,
+    "max": 84,
+    "default": 60,
+    "unit": "MIDI",
+    "decimals": 0
+  },
+  {
+    "id": "root",
+    "name": "Root",
+    "kind": "choice",
+    "choices": [
+      "C",
+      "C#",
+      "D",
+      "D#",
+      "E",
+      "F",
+      "F#",
+      "G",
+      "G#",
+      "A",
+      "A#",
+      "B"
+    ],
+    "default": 0
+  },
+  {
+    "id": "scale",
+    "name": "Scale",
+    "kind": "choice",
+    "choices": [
+      "Chromatic",
+      "Major",
+      "Minor",
+      "Pentatonic"
+    ],
+    "default": 0
+  },
+  {
+    "id": "glide",
+    "name": "Glide",
+    "kind": "log",
+    "min": 1,
+    "max": 500,
+    "default": 35,
+    "unit": "ms",
+    "decimals": 0
+  },
+  {
+    "id": "tracking",
+    "name": "Confidence",
+    "kind": "float",
+    "min": 0.2,
+    "max": 0.95,
+    "default": 0.65,
+    "unit": "",
+    "decimals": 2
+  },
+  {
+    "id": "tune1",
+    "name": "Layer 1 Tune",
+    "kind": "float",
+    "min": -24,
+    "max": 24,
+    "default": 0,
+    "unit": "st",
+    "decimals": 0
+  },
+  {
+    "id": "tune2",
+    "name": "Layer 2 Tune",
+    "kind": "float",
+    "min": -24,
+    "max": 24,
+    "default": 12,
+    "unit": "st",
+    "decimals": 0
+  },
+  {
+    "id": "formant1",
+    "name": "Layer 1 Formant",
+    "kind": "float",
+    "min": -12,
+    "max": 12,
+    "default": 0,
+    "unit": "st",
+    "decimals": 1
+  },
+  {
+    "id": "formant2",
+    "name": "Layer 2 Formant",
+    "kind": "float",
+    "min": -12,
+    "max": 12,
+    "default": 0,
+    "unit": "st",
+    "decimals": 1
+  },
+  {
+    "id": "level1",
+    "name": "Layer 1 Gain",
+    "kind": "float",
+    "min": -60,
+    "max": 6,
+    "default": 0,
+    "unit": "dB",
+    "decimals": 1
+  },
+  {
+    "id": "level2",
+    "name": "Layer 2 Gain",
+    "kind": "float",
+    "min": -60,
+    "max": 6,
+    "default": -12,
+    "unit": "dB",
+    "decimals": 1
+  },
+  {
+    "id": "wave1",
+    "name": "Layer 1 Shape",
+    "kind": "choice",
+    "choices": [
+      "Sine",
+      "Triangle",
+      "Saw",
+      "Pulse"
+    ],
+    "default": 2
+  },
+  {
+    "id": "wave2",
+    "name": "Layer 2 Shape",
+    "kind": "choice",
+    "choices": [
+      "Sine",
+      "Triangle",
+      "Saw",
+      "Pulse"
+    ],
+    "default": 3
+  },
+  {
+    "id": "fine1",
+    "name": "Layer 1 Fine",
+    "kind": "float",
+    "min": -100,
+    "max": 100,
+    "default": 0,
+    "unit": "ct",
+    "decimals": 0
+  },
+  {
+    "id": "fine2",
+    "name": "Layer 2 Fine",
+    "kind": "float",
+    "min": -100,
+    "max": 100,
+    "default": 7,
+    "unit": "ct",
+    "decimals": 0
+  },
+  {
+    "id": "width1",
+    "name": "Layer 1 Pulse",
+    "kind": "float",
+    "min": 5,
+    "max": 95,
+    "default": 50,
+    "unit": "%",
+    "decimals": 0
+  },
+  {
+    "id": "width2",
+    "name": "Layer 2 Pulse",
+    "kind": "float",
+    "min": 5,
+    "max": 95,
+    "default": 50,
+    "unit": "%",
+    "decimals": 0
+  },
+  {
+    "id": "focus",
+    "name": "Focus",
+    "kind": "log",
+    "min": 500,
+    "max": 5000,
+    "default": 1800,
+    "unit": "Hz",
+    "decimals": 0
+  },
+  {
+    "id": "resonance",
+    "name": "Formant Q",
+    "kind": "float",
+    "min": 0.3,
+    "max": 4,
+    "default": 1.4,
+    "unit": "",
+    "decimals": 2
+  },
+  {
+    "id": "speed",
+    "name": "Formant Speed",
+    "kind": "log",
+    "min": 0.1,
+    "max": 500,
+    "default": 10,
+    "unit": "ms",
+    "decimals": 1
+  },
+  {
+    "id": "dynamics",
+    "name": "Voice Dynamics",
+    "kind": "float",
+    "min": 0,
+    "max": 200,
+    "default": 100,
+    "unit": "%",
+    "decimals": 0
+  },
+  {
+    "id": "dry_voice",
+    "name": "Voice",
+    "kind": "float",
+    "min": -60,
+    "max": 6,
+    "default": -60,
+    "unit": "dB",
+    "decimals": 1
+  },
+  {
+    "id": "dry_synth",
+    "name": "Synth",
+    "kind": "float",
+    "min": -60,
+    "max": 6,
+    "default": -60,
+    "unit": "dB",
+    "decimals": 1
+  },
+  {
+    "id": "wet",
+    "name": "Resynth",
+    "kind": "float",
+    "min": -60,
+    "max": 6,
+    "default": 0,
+    "unit": "dB",
+    "decimals": 1
+  },
+  {
+    "id": "sibilance",
+    "name": "Sibilance",
+    "kind": "float",
+    "min": -60,
+    "max": 6,
+    "default": -18,
+    "unit": "dB",
+    "decimals": 1
+  },
+  {
+    "id": "pan1",
+    "name": "Layer 1 Pan",
+    "kind": "float",
+    "min": -100,
+    "max": 100,
+    "default": -15,
+    "unit": "%",
+    "decimals": 0
+  },
+  {
+    "id": "pan2",
+    "name": "Layer 2 Pan",
+    "kind": "float",
+    "min": -100,
+    "max": 100,
+    "default": 15,
+    "unit": "%",
+    "decimals": 0
+  },
+  {
+    "id": "lfo_rate",
+    "name": "LFO Rate",
+    "kind": "log",
+    "min": 0.05,
+    "max": 20,
+    "default": 0.5,
+    "unit": "Hz",
+    "decimals": 2
+  },
+  {
+    "id": "lfo_depth",
+    "name": "LFO Amount",
+    "kind": "float",
+    "min": 0,
+    "max": 100,
+    "default": 0,
+    "unit": "%",
+    "decimals": 0
+  },
+  {
+    "id": "lfo_target",
+    "name": "LFO Target",
+    "kind": "choice",
+    "choices": [
+      "Formant",
+      "Pitch",
+      "Pan"
+    ],
+    "default": 0
+  },
+  {
+    "id": "env_depth",
+    "name": "Envelope Amount",
+    "kind": "float",
+    "min": -12,
+    "max": 12,
+    "default": 0,
+    "unit": "st",
+    "decimals": 1
+  },
+  {
+    "id": "chord",
+    "name": "Chord",
+    "kind": "choice",
+    "choices": [
+      "Single",
+      "Octave",
+      "Fifth",
+      "Major",
+      "Minor"
+    ],
+    "default": 0
+  },
+  {
+    "id": "arp_rate",
+    "name": "Arp Rate",
+    "kind": "log",
+    "min": 0.25,
+    "max": 16,
+    "default": 2,
+    "unit": "Hz",
+    "decimals": 2
+  },
+  {
+    "id": "arp",
+    "name": "Arpeggiator",
+    "kind": "choice",
+    "choices": [
+      "Off",
+      "Up",
+      "Down"
+    ],
+    "default": 0
+  },
+  {
+    "id": "detected_note",
+    "name": "Detected Note",
+    "kind": "float",
+    "min": 0,
+    "max": 127,
+    "default": 0,
+    "unit": "MIDI",
+    "decimals": 1,
+    "telemetry": true
+  },
+  {
+    "id": "pitch_confidence",
+    "name": "Pitch Confidence",
+    "kind": "float",
+    "min": 0,
+    "max": 1,
+    "default": 0,
+    "unit": "",
+    "decimals": 2,
+    "telemetry": true
   }
 ]

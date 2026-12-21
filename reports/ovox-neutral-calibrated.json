@@ -1,0 +1,1608 @@
+{
+  "dsp_lab": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev0",
+    "source_commit": "f906814e050092c38eed96af452b7ef5feb0c67e"
+  },
+  "source_revision": "4f1034689e71da6914193813a04200f4b4a99ee1",
+  "source_dirty": true,
+  "component": "OVox Stereo",
+  "reference": "/Library/Audio/Plug-Ins/VST3/WaveShell1-VST3 17.1.vst3",
+  "normalization": "none",
+  "fidelity_verdict": "baseline only; no equivalence threshold",
+  "source_hashes": {
+    "common/Resynth.h": "4288be9d11a2c8147ae25b627dc0718d12ba1536b81211fc549e4d50be9023b6",
+    "plugins/TalkForge/src/TalkForge.cpp": "176327c84c580ffee4f48e07cf37a4e46ecd5c32c1d24c375277fa7a15ee61d5",
+    "comparison/ovox.py": "f3b512d6c94c82db3aeaf9fe42a94e6704ebb896667cc3a2459a47d3c2acefe3"
+  },
+  "profile": {
+    "status": "reviewed",
+    "reference_controls": {
+      "bypass": false,
+      "global_mono_on_off": "Poly ",
+      "global_portamento": "Off ",
+      "global_follow_pitch": "Auto ",
+      "arp_direction": "Up ",
+      "arp_mode": "Off ",
+      "arp_rate": "1/8 ",
+      "note_mapper_on_off": "Off ",
+      "note_gen_low_range": "C0 ",
+      "note_gen_sync_on_off": "Off ",
+      "note_gen_cents": "50 Cents",
+      "note_gen_time": 30.0,
+      "note_gen_time_synced": "1/4 ",
+      "note_input_source": "Voice ",
+      "voice_input_source": "Track ",
+      "output": 0.0,
+      "sibilance_exc_on_off": "Off ",
+      "limiter_on_off": "Off ",
+      "voice_input_gate": -60.0,
+      "voice_input_gain": 0.0,
+      "synth_input_gain": 0.0,
+      "synth_input_drive": 0.0,
+      "tone_level": 0.0,
+      "modulators_master": 0.0,
+      "fx_master": 0.0,
+      "ovox_level": 0.0,
+      "voice_correction": "Off ",
+      "voice_hipass": 150.0,
+      "global_tune": "0 St",
+      "global_fine_tune": "0 Cents",
+      "global_bend_range": "2 St",
+      "global_portamento_time": 99.5,
+      "adsr1_attack": 4.0,
+      "adsr1_attack_curve": 5.0,
+      "adsr1_decay": 50.1,
+      "adsr1_decay_curve": 5.0,
+      "adsr1_sustain": 1.0,
+      "adsr1_release": 5.0,
+      "adsr1_release_curve": 5.0,
+      "adsr1_level": 0.801,
+      "adsr2_attack": 4.0,
+      "adsr2_attack_curve": 5.0,
+      "adsr2_decay": 50.1,
+      "adsr2_decay_curve": 5.0,
+      "adsr2_sustain": 1.0,
+      "adsr2_release": 5.0,
+      "adsr2_release_curve": 5.0,
+      "adsr2_level": 1.0,
+      "ovox1_character": "Classic ",
+      "ovox1_tune": "0 St",
+      "ovox1_fine": "0 Cents",
+      "ovox1_harmonics": 50.0,
+      "ovox1_shape_y": 20.0,
+      "ovox1_shape_x": 25.0,
+      "ovox1_unison_voices": 1.0,
+      "ovox1_unison_detune": "16.0 Cents",
+      "ovox1_unison_pan": "90.0 deg",
+      "ovox2_character": "Classic ",
+      "ovox2_tune": "0 St",
+      "ovox2_fine": "0 Cents",
+      "ovox2_harmonics": 50.0,
+      "ovox2_shape_y": 20.0,
+      "ovox2_shape_x": 25.0,
+      "ovox2_unison_voices": 1.0,
+      "ovox2_unison_detune": "16.0 Cents",
+      "ovox2_unison_pan": "90.0 deg",
+      "synth_input_source": "Internal ",
+      "ovox1_on_off": "On ",
+      "ovox1_noise_adsr": "A1 ",
+      "ovox1_noise_filter": 0.0,
+      "ovox2_on_off": "Off ",
+      "ovox2_noise_adsr": "A1 ",
+      "ovox2_noise_filter": 0.0,
+      "ovox1_formant_on_off": "On ",
+      "ovox1_formant_focus": 3700.0,
+      "ovox1_formant_q": 1.452,
+      "ovox1_formant_shift": 0.0,
+      "ovox1_formant_speed": 1.5,
+      "ovox2_formant_on_off": "On ",
+      "ovox2_formant_focus": 3000.0,
+      "ovox2_formant_q": 1.452,
+      "ovox2_formant_shift": 0.0,
+      "ovox2_formant_speed": 1.5,
+      "ovox1_level_adsr": "A1 ",
+      "ovox1_gain": 0.0,
+      "ovox1_pan": "0.0 deg",
+      "ovox1_voice_dyn": 100.0,
+      "ovox2_level_adsr": "A1 ",
+      "ovox2_gain": 5.0,
+      "ovox2_pan": "0.0 deg",
+      "ovox2_voice_dyn": 100.0,
+      "note_mapper_spread_mode": "Fold ",
+      "note_mapper_root": "C ",
+      "mod1_warp": 1.0,
+      "mod1_level": 1.0,
+      "mod1_rate_synced": "1/8 ",
+      "mod1_rate": 4.0,
+      "mod1_sync_on_off": "Note ",
+      "mod1_trigger": "Synced ",
+      "mod1_phase": 0.0,
+      "mod1_play_mode": "Loop ",
+      "mod1_type": "LFO ",
+      "mod1_smooth": 1.5,
+      "mod1_steps": 16.0,
+      "mod2_warp": 1.0,
+      "mod2_level": 1.0,
+      "mod2_rate_synced": "1/8 ",
+      "mod2_rate": 4.0,
+      "mod2_sync_on_off": "Note ",
+      "mod2_trigger": "Synced ",
+      "mod2_phase": 0.0,
+      "mod2_play_mode": "Loop ",
+      "mod2_type": "LFO ",
+      "mod2_smooth": 1.5,
+      "mod2_steps": 16.0,
+      "mod3_warp": 1.0,
+      "mod3_level": 1.0,
+      "mod3_rate_synced": "1/16 ",
+      "mod3_rate": 8.0,
+      "mod3_sync_on_off": "Note ",
+      "mod3_trigger": "Synced ",
+      "mod3_phase": 0.0,
+      "mod3_play_mode": "Loop ",
+      "mod3_type": "Seq ",
+      "mod3_smooth": 1.5,
+      "mod3_steps": 8.0,
+      "mod4_warp": 1.0,
+      "mod4_level": 1.0,
+      "mod4_rate_synced": "1/16 ",
+      "mod4_rate": 8.0,
+      "mod4_sync_on_off": "Note ",
+      "mod4_trigger": "Synced ",
+      "mod4_phase": 0.0,
+      "mod4_play_mode": "Loop ",
+      "mod4_type": "Seq ",
+      "mod4_smooth": 1.5,
+      "mod4_steps": 8.0,
+      "am_attack": 10.0,
+      "am_release": 100.0,
+      "am_level": 1.0,
+      "pt_smooth": 10.0,
+      "pt_offset": 0.0,
+      "pt_level": 1.0,
+      "fr_smooth": 10.0,
+      "fr_offset": 0.0,
+      "fr_level": 1.0,
+      "eq_band1_on_off": "Off ",
+      "eq_band1_gain": 0.0,
+      "eq_band1_freq": 126.0,
+      "eq_band1_q": 1.0,
+      "eq_band1_type": "LoCut ",
+      "eq_band2_on_off": "Off ",
+      "eq_band2_gain": 0.0,
+      "eq_band2_freq": 525.0,
+      "eq_band2_q": 1.0,
+      "eq_band2_type": "Bell ",
+      "eq_band3_on_off": "Off ",
+      "eq_band3_gain": 0.0,
+      "eq_band3_freq": 1904.0,
+      "eq_band3_q": 1.0,
+      "eq_band3_type": "Bell ",
+      "eq_band4_on_off": "Off ",
+      "eq_band4_gain": 0.0,
+      "eq_band4_freq": 6598.0,
+      "eq_band4_q": 1.0,
+      "eq_band4_type": "HiCut ",
+      "midi_out": "Off ",
+      "chord_map_on_off": "Map on "
+    },
+    "reference_raw_mutes": [
+      "voice_level",
+      "synth_level",
+      "ovox1_noise_level",
+      "ovox2_noise_level",
+      "sibilance_level"
+    ],
+    "reference_initial_snapshot": {
+      "bypass": {
+        "value": "False",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Bypass\" discrete raw_value=0 value=Off boolean (\"False\" and \"True\")>"
+      },
+      "global_mono_on_off": {
+        "value": "Poly ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Global Mono On/Off\" discrete raw_value=0 value=\"Poly \" (2 valid string values)>"
+      },
+      "global_portamento": {
+        "value": "Off ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Global Portamento\" discrete raw_value=0 value=\"Off \" (3 valid string values)>"
+      },
+      "global_follow_pitch": {
+        "value": "Auto ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Global Follow Pitch\" discrete raw_value=1 value=\"Auto \" (3 valid string values)>"
+      },
+      "arp_direction": {
+        "value": "Up ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Arp Direction\" discrete raw_value=0 value=\"Up \" (6 valid string values)>"
+      },
+      "arp_mode": {
+        "value": "Off ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Arp Mode\" discrete raw_value=0 value=\"Off \" (5 valid string values)>"
+      },
+      "arp_rate": {
+        "value": "1/8 ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Arp Rate\" discrete raw_value=0.5 value=\"1/8 \" (21 valid string values)>"
+      },
+      "note_mapper_on_off": {
+        "value": "Off ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Note Mapper On/Off\" discrete raw_value=0 value=\"Off \" (2 valid string values)>"
+      },
+      "note_gen_low_range": {
+        "value": "C0 ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Note Gen Low Range\" discrete raw_value=0 value=\"C0 \" (25 valid string values)>"
+      },
+      "note_gen_sync_on_off": {
+        "value": "Off ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Note Gen Sync On/Off\" discrete raw_value=0 value=\"Off \" (2 valid string values)>"
+      },
+      "note_gen_cents": {
+        "value": "50 Cents",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Note Gen Cents\" discrete raw_value=0 value=\"50 Cents\" (152 valid string values)>"
+      },
+      "note_gen_time": {
+        "value": "30.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Note Gen Time\" discrete raw_value=0.029029 value=30 ms range=(1.0, 1000.0, 1.0)>"
+      },
+      "note_gen_time_synced": {
+        "value": "1/4 ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Note Gen Time Synced\" discrete raw_value=0.65 value=\"1/4 \" (21 valid string values)>"
+      },
+      "note_input_source": {
+        "value": "Auto ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Note Input Source\" discrete raw_value=1 value=\"Auto \" (3 valid string values)>"
+      },
+      "voice_input_source": {
+        "value": "Track ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Voice Input Source\" discrete raw_value=0 value=\"Track \" (2 valid string values)>"
+      },
+      "output": {
+        "value": "0.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Output\" discrete raw_value=0.833333 value=0.0 dB range=(-30.0, 6.0, 0.1)>"
+      },
+      "sibilance_exc_on_off": {
+        "value": "Off ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Sibilance Exc On/Off\" discrete raw_value=0 value=\"Off \" (2 valid string values)>"
+      },
+      "limiter_on_off": {
+        "value": "On ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Limiter On/Off\" discrete raw_value=1 value=\"On \" (2 valid string values)>"
+      },
+      "voice_input_gate": {
+        "value": "-60.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Voice Input Gate\" discrete raw_value=0.583 value=-60.0  range=(-144.0, 0.0, ~0.15000000000000002)>"
+      },
+      "voice_input_gain": {
+        "value": "0.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Voice Input Gain\" discrete raw_value=0.625 value=0.0 dB range=(-30.0, 18.0, 0.1)>"
+      },
+      "synth_input_gain": {
+        "value": "0.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Synth Input Gain\" discrete raw_value=0.833 value=0.0 dB range=(-30.0, 6.0, 0.1)>"
+      },
+      "synth_input_drive": {
+        "value": "0.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Synth Input Drive\" discrete raw_value=0 value=0.0 dB range=(0.0, 100.0, 0.1)>"
+      },
+      "tone_level": {
+        "value": "0.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Tone Level\" discrete raw_value=0.5 value=0.0 dB range=(-30.0, 30.0, 0.1)>"
+      },
+      "modulators_master": {
+        "value": "100.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Modulators Master\" discrete raw_value=1 value=100  range=(0.0, 100.0, 1.0)>"
+      },
+      "fx_master": {
+        "value": "100.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"FX Master\" discrete raw_value=1 value=100  range=(0.0, 100.0, 1.0)>"
+      },
+      "ovox_level": {
+        "value": "0.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"OVox Level\" discrete raw_value=0.909091 value=0.0 dB range=(-inf, 6.0, ~inf)>"
+      },
+      "sibilance_level": {
+        "value": "-15.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Sibilance Level\" discrete raw_value=0.576923 value=-15.0 dB range=(-inf, 18.0, ~inf)>"
+      },
+      "voice_level": {
+        "value": "-inf",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Voice Level\" discrete raw_value=0 value=-Inf dB range=(-inf, 6.0, ~inf)>"
+      },
+      "voice_correction": {
+        "value": "Natural ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Voice Correction\" discrete raw_value=0.333333 value=\"Natural \" (4 valid string values)>"
+      },
+      "synth_level": {
+        "value": "-inf",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Synth Level\" discrete raw_value=0 value=-Inf dB range=(-inf, 6.0, ~inf)>"
+      },
+      "voice_hipass": {
+        "value": "150.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Voice HiPass\" discrete raw_value=0.218765 value=150 Hz range=(20.0, 20000.0, ~56.0)>"
+      },
+      "global_tune": {
+        "value": "0 St",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Global Tune\" discrete raw_value=0.5 value=\"0 St\" (97 valid string values)>"
+      },
+      "global_fine_tune": {
+        "value": "0 Cents",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Global Fine Tune\" discrete raw_value=0.5 value=\"0 Cents\" (201 valid string values)>"
+      },
+      "global_bend_range": {
+        "value": "2 St",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Global Bend Range\" discrete raw_value=0.0416667 value=\"2 St\" (49 valid string values)>"
+      },
+      "global_portamento_time": {
+        "value": "99.5",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Global Portamento Time\" discrete raw_value=0.637975 value=99.5  range=(0.1, 5000.0, ~18.388429752066116)>"
+      },
+      "adsr1_attack": {
+        "value": "4.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"ADSR1 Attack\" discrete raw_value=0.320412 value=4.0 ms range=(0.1, 10000.0, ~31.883892617449664)>"
+      },
+      "adsr1_attack_curve": {
+        "value": "5.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"ADSR1 Attack Curve\" discrete raw_value=0.84905 value=5.0  range=(0.1, 10.0, 0.1)>"
+      },
+      "adsr1_decay": {
+        "value": "50.1",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"ADSR1 Decay\" discrete raw_value=0.539968 value=50.1 ms range=(0.1, 10000.0, ~31.883892617449664)>"
+      },
+      "adsr1_decay_curve": {
+        "value": "5.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"ADSR1 Decay Curve\" discrete raw_value=0.84905 value=5.0  range=(0.1, 10.0, 0.1)>"
+      },
+      "adsr1_sustain": {
+        "value": "1.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"ADSR1 Sustain\" discrete raw_value=1 value=1.000  range=(0.0, 1.0, 0.001)>"
+      },
+      "adsr1_release": {
+        "value": "5.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"ADSR1 Release\" discrete raw_value=0.339794 value=5.0 ms range=(0.1, 10000.0, ~31.883892617449664)>"
+      },
+      "adsr1_release_curve": {
+        "value": "5.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"ADSR1 Release Curve\" discrete raw_value=0.84905 value=5.0  range=(0.1, 10.0, 0.1)>"
+      },
+      "adsr1_level": {
+        "value": "0.801",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"ADSR1 Level\" discrete raw_value=0.801 value=0.801  range=(0.0, 1.0, 0.001)>"
+      },
+      "adsr2_attack": {
+        "value": "4.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"ADSR2 Attack\" discrete raw_value=0.320412 value=4.0 ms range=(0.1, 10000.0, ~31.883892617449664)>"
+      },
+      "adsr2_attack_curve": {
+        "value": "5.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"ADSR2 Attack Curve\" discrete raw_value=0.84905 value=5.0  range=(0.1, 10.0, 0.1)>"
+      },
+      "adsr2_decay": {
+        "value": "50.1",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"ADSR2 Decay\" discrete raw_value=0.539968 value=50.1 ms range=(0.1, 10000.0, ~31.883892617449664)>"
+      },
+      "adsr2_decay_curve": {
+        "value": "5.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"ADSR2 Decay Curve\" discrete raw_value=0.84905 value=5.0  range=(0.1, 10.0, 0.1)>"
+      },
+      "adsr2_sustain": {
+        "value": "1.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"ADSR2 Sustain\" discrete raw_value=1 value=1.000  range=(0.0, 1.0, 0.001)>"
+      },
+      "adsr2_release": {
+        "value": "5.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"ADSR2 Release\" discrete raw_value=0.339794 value=5.0 ms range=(0.1, 10000.0, ~31.883892617449664)>"
+      },
+      "adsr2_release_curve": {
+        "value": "5.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"ADSR2 Release Curve\" discrete raw_value=0.84905 value=5.0  range=(0.1, 10.0, 0.1)>"
+      },
+      "adsr2_level": {
+        "value": "1.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"ADSR2 Level\" discrete raw_value=1 value=1.000  range=(0.0, 1.0, 0.001)>"
+      },
+      "ovox1_character": {
+        "value": "Classic ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"OVox1 Character\" discrete raw_value=0 value=\"Classic \" (12 valid string values)>"
+      },
+      "ovox1_tune": {
+        "value": "0 St",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"OVox1 Tune\" discrete raw_value=0.5 value=\"0 St\" (49 valid string values)>"
+      },
+      "ovox1_fine": {
+        "value": "0 Cents",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"OVox1 Fine\" discrete raw_value=0.5 value=\"0 Cents\" (201 valid string values)>"
+      },
+      "ovox1_harmonics": {
+        "value": "50.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"OVox1 Harmonics\" discrete raw_value=0.564465 value=50  range=(1.0, 1023.0, ~4.0)>"
+      },
+      "ovox1_shape_y": {
+        "value": "20.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"OVox1 Shape Y\" discrete raw_value=0.2 value=20.0  range=(0.0, 100.0, 0.1)>"
+      },
+      "ovox1_shape_x": {
+        "value": "25.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"OVox1 Shape X\" discrete raw_value=0.25 value=25.0  range=(0.0, 100.0, 0.1)>"
+      },
+      "ovox1_unison_voices": {
+        "value": "1.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"OVox1 Unison Voices\" discrete raw_value=0 value=1  range=(1.0, 4.0, 1.0)>"
+      },
+      "ovox1_unison_detune": {
+        "value": "16.0 Cents",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"OVox1 Unison Detune\" discrete raw_value=0.16 value=\"16.0 Cents\" (1001 valid string values)>"
+      },
+      "ovox1_unison_pan": {
+        "value": "90.0 deg",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"OVox1 Unison Pan\" discrete raw_value=1 value=\"90.0 deg\" (901 valid string values)>"
+      },
+      "ovox2_character": {
+        "value": "Classic ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"OVox2 Character\" discrete raw_value=0 value=\"Classic \" (12 valid string values)>"
+      },
+      "ovox2_tune": {
+        "value": "0 St",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"OVox2 Tune\" discrete raw_value=0.5 value=\"0 St\" (49 valid string values)>"
+      },
+      "ovox2_fine": {
+        "value": "0 Cents",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"OVox2 Fine\" discrete raw_value=0.5 value=\"0 Cents\" (201 valid string values)>"
+      },
+      "ovox2_harmonics": {
+        "value": "50.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"OVox2 Harmonics\" discrete raw_value=0.564465 value=50  range=(1.0, 1023.0, ~4.0)>"
+      },
+      "ovox2_shape_y": {
+        "value": "20.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"OVox2 Shape Y\" discrete raw_value=0.2 value=20.0  range=(0.0, 100.0, 0.1)>"
+      },
+      "ovox2_shape_x": {
+        "value": "25.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"OVox2 Shape X\" discrete raw_value=0.25 value=25.0  range=(0.0, 100.0, 0.1)>"
+      },
+      "ovox2_unison_voices": {
+        "value": "1.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"OVox2 Unison Voices\" discrete raw_value=0 value=1  range=(1.0, 4.0, 1.0)>"
+      },
+      "ovox2_unison_detune": {
+        "value": "16.0 Cents",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"OVox2 Unison Detune\" discrete raw_value=0.16 value=\"16.0 Cents\" (1001 valid string values)>"
+      },
+      "ovox2_unison_pan": {
+        "value": "90.0 deg",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"OVox2 Unison Pan\" discrete raw_value=1 value=\"90.0 deg\" (901 valid string values)>"
+      },
+      "synth_input_source": {
+        "value": "Internal ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Synth Input Source\" discrete raw_value=1 value=\"Internal \" (3 valid string values)>"
+      },
+      "ovox1_on_off": {
+        "value": "On ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"OVox1 On/Off\" discrete raw_value=1 value=\"On \" (2 valid string values)>"
+      },
+      "ovox1_noise_adsr": {
+        "value": "A1 ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"OVox1 Noise ADSR\" discrete raw_value=0 value=\"A1 \" (2 valid string values)>"
+      },
+      "ovox1_noise_filter": {
+        "value": "0.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"OVox1 Noise Filter\" discrete raw_value=0.5 value=0.000  range=(-1.0, 1.0, 0.002)>"
+      },
+      "ovox1_noise_level": {
+        "value": "-inf",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"OVox1 Noise Level\" discrete raw_value=0 value=-Inf dB range=(-inf, 0.0, ~inf)>"
+      },
+      "ovox2_on_off": {
+        "value": "Off ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"OVox2 On/Off\" discrete raw_value=0 value=\"Off \" (2 valid string values)>"
+      },
+      "ovox2_noise_adsr": {
+        "value": "A1 ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"OVox2 Noise ADSR\" discrete raw_value=0 value=\"A1 \" (2 valid string values)>"
+      },
+      "ovox2_noise_filter": {
+        "value": "0.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"OVox2 Noise Filter\" discrete raw_value=0.5 value=0.000  range=(-1.0, 1.0, 0.002)>"
+      },
+      "ovox2_noise_level": {
+        "value": "-inf",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"OVox2 Noise Level\" discrete raw_value=0 value=-Inf dB range=(-inf, 0.0, ~inf)>"
+      },
+      "ovox1_formant_on_off": {
+        "value": "On ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"OVox1 Formant On/Off\" discrete raw_value=1 value=\"On \" (2 valid string values)>"
+      },
+      "ovox1_formant_focus": {
+        "value": "3700.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"OVox1 Formant Focus\" discrete raw_value=0.869232 value=3700 Hz range=(500.0, 5000.0, ~6.5)>"
+      },
+      "ovox1_formant_q": {
+        "value": "1.452",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"OVox1 Formant Q\" discrete raw_value=0.580983 value=1.452  range=(0.1, 10.0, ~0.0235)>"
+      },
+      "ovox1_formant_shift": {
+        "value": "0.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"OVox1 Formant Shift\" discrete raw_value=0.5 value=0.00  range=(-12.0, 12.0, ~0.025)>"
+      },
+      "ovox1_formant_speed": {
+        "value": "1.5",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"OVox1 Formant Speed\" discrete raw_value=0.250287 value=1.5 ms range=(0.1, 5000.0, ~18.388429752066116)>"
+      },
+      "ovox2_formant_on_off": {
+        "value": "On ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"OVox2 Formant On/Off\" discrete raw_value=1 value=\"On \" (2 valid string values)>"
+      },
+      "ovox2_formant_focus": {
+        "value": "3000.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"OVox2 Formant Focus\" discrete raw_value=0.778151 value=3000 Hz range=(500.0, 5000.0, ~6.5)>"
+      },
+      "ovox2_formant_q": {
+        "value": "1.452",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"OVox2 Formant Q\" discrete raw_value=0.580983 value=1.452  range=(0.1, 10.0, ~0.0235)>"
+      },
+      "ovox2_formant_shift": {
+        "value": "0.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"OVox2 Formant Shift\" discrete raw_value=0.5 value=0.00  range=(-12.0, 12.0, ~0.025)>"
+      },
+      "ovox2_formant_speed": {
+        "value": "1.5",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"OVox2 Formant Speed\" discrete raw_value=0.250287 value=1.5 ms range=(0.1, 5000.0, ~18.388429752066116)>"
+      },
+      "ovox1_level_adsr": {
+        "value": "A1 ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"OVox1 Level ADSR\" discrete raw_value=0 value=\"A1 \" (2 valid string values)>"
+      },
+      "ovox1_gain": {
+        "value": "10.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"OVox1 Gain\" discrete raw_value=0.8 value=10.0 dB range=(-inf, 20.0, ~inf)>"
+      },
+      "ovox1_pan": {
+        "value": "0.0 deg",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"OVox1 Pan\" discrete raw_value=0.5 value=\"0.0 deg\" (901 valid string values)>"
+      },
+      "ovox1_voice_dyn": {
+        "value": "100.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"OVox1 Voice Dyn\" discrete raw_value=0.5 value=100  range=(0.0, 200.0, 1.0)>"
+      },
+      "ovox2_level_adsr": {
+        "value": "A1 ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"OVox2 Level ADSR\" discrete raw_value=0 value=\"A1 \" (2 valid string values)>"
+      },
+      "ovox2_gain": {
+        "value": "5.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"OVox2 Gain\" discrete raw_value=0.7 value=5.0 dB range=(-inf, 20.0, ~inf)>"
+      },
+      "ovox2_pan": {
+        "value": "0.0 deg",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"OVox2 Pan\" discrete raw_value=0.5 value=\"0.0 deg\" (901 valid string values)>"
+      },
+      "ovox2_voice_dyn": {
+        "value": "100.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"OVox2 Voice Dyn\" discrete raw_value=0.5 value=100  range=(0.0, 200.0, 1.0)>"
+      },
+      "note_mapper_spread_mode": {
+        "value": "Fold ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Note Mapper Spread Mode\" discrete raw_value=0 value=\"Fold \" (2 valid string values)>"
+      },
+      "note_mapper_root": {
+        "value": "C ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Note Mapper Root\" discrete raw_value=0.545455 value=\"C \" (12 valid string values)>"
+      },
+      "mod1_warp": {
+        "value": "1.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Mod1 Warp\" discrete raw_value=0.5 value=1.00  range=(0.01, 100.0, ~0.4404651162790698)>"
+      },
+      "mod1_level": {
+        "value": "1.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Mod1 Level\" discrete raw_value=1 value=1.00  range=(0.0, 1.0, 0.01)>"
+      },
+      "mod1_rate_synced": {
+        "value": "1/8 ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Mod1 Rate Synced\" discrete raw_value=0.565217 value=\"1/8 \" (24 valid string values)>"
+      },
+      "mod1_rate": {
+        "value": "4.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Mod1 Rate\" discrete raw_value=0.67578 value=4.000 Hz range=(0.06, 30.0, ~0.08785207100591716)>"
+      },
+      "mod1_sync_on_off": {
+        "value": "Note ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Mod1 Sync On/Off\" discrete raw_value=0 value=\"Note \" (2 valid string values)>"
+      },
+      "mod1_trigger": {
+        "value": "Synced ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Mod1 Trigger\" discrete raw_value=0 value=\"Synced \" (5 valid string values)>"
+      },
+      "mod1_phase": {
+        "value": "0.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Mod1 Phase\" discrete raw_value=0 value=0.000  range=(0.0, 1.0, 0.001)>"
+      },
+      "mod1_play_mode": {
+        "value": "Loop ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Mod1 Play Mode\" discrete raw_value=0.333333 value=\"Loop \" (4 valid string values)>"
+      },
+      "mod1_type": {
+        "value": "LFO ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Mod1 Type\" discrete raw_value=0 value=\"LFO \" (2 valid string values)>"
+      },
+      "mod1_smooth": {
+        "value": "1.5",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Mod1 Smooth\" discrete raw_value=0.0586971 value=1.5  range=(1.0, 1000.0, ~3.5)>"
+      },
+      "mod1_steps": {
+        "value": "16.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Mod1 Steps\" discrete raw_value=1 value=16  range=(2.0, 16.0, 1.0)>"
+      },
+      "mod2_warp": {
+        "value": "1.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Mod2 Warp\" discrete raw_value=0.5 value=1.00  range=(0.01, 100.0, ~0.4404651162790698)>"
+      },
+      "mod2_level": {
+        "value": "1.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Mod2 Level\" discrete raw_value=1 value=1.00  range=(0.0, 1.0, 0.01)>"
+      },
+      "mod2_rate_synced": {
+        "value": "1/8 ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Mod2 Rate Synced\" discrete raw_value=0.565217 value=\"1/8 \" (24 valid string values)>"
+      },
+      "mod2_rate": {
+        "value": "4.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Mod2 Rate\" discrete raw_value=0.67578 value=4.000 Hz range=(0.06, 30.0, ~0.08785207100591716)>"
+      },
+      "mod2_sync_on_off": {
+        "value": "Note ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Mod2 Sync On/Off\" discrete raw_value=0 value=\"Note \" (2 valid string values)>"
+      },
+      "mod2_trigger": {
+        "value": "Synced ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Mod2 Trigger\" discrete raw_value=0 value=\"Synced \" (5 valid string values)>"
+      },
+      "mod2_phase": {
+        "value": "0.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Mod2 Phase\" discrete raw_value=0 value=0.000  range=(0.0, 1.0, 0.001)>"
+      },
+      "mod2_play_mode": {
+        "value": "Loop ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Mod2 Play Mode\" discrete raw_value=0.333333 value=\"Loop \" (4 valid string values)>"
+      },
+      "mod2_type": {
+        "value": "LFO ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Mod2 Type\" discrete raw_value=0 value=\"LFO \" (2 valid string values)>"
+      },
+      "mod2_smooth": {
+        "value": "1.5",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Mod2 Smooth\" discrete raw_value=0.0586971 value=1.5  range=(1.0, 1000.0, ~3.5)>"
+      },
+      "mod2_steps": {
+        "value": "16.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Mod2 Steps\" discrete raw_value=1 value=16  range=(2.0, 16.0, 1.0)>"
+      },
+      "mod3_warp": {
+        "value": "1.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Mod3 Warp\" discrete raw_value=0.5 value=1.00  range=(0.01, 100.0, ~0.4404651162790698)>"
+      },
+      "mod3_level": {
+        "value": "1.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Mod3 Level\" discrete raw_value=1 value=1.00  range=(0.0, 1.0, 0.01)>"
+      },
+      "mod3_rate_synced": {
+        "value": "1/16 ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Mod3 Rate Synced\" discrete raw_value=0.695652 value=\"1/16 \" (24 valid string values)>"
+      },
+      "mod3_rate": {
+        "value": "8.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Mod3 Rate\" discrete raw_value=0.787315 value=8.000 Hz range=(0.06, 30.0, ~0.08785207100591716)>"
+      },
+      "mod3_sync_on_off": {
+        "value": "Note ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Mod3 Sync On/Off\" discrete raw_value=0 value=\"Note \" (2 valid string values)>"
+      },
+      "mod3_trigger": {
+        "value": "Synced ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Mod3 Trigger\" discrete raw_value=0 value=\"Synced \" (5 valid string values)>"
+      },
+      "mod3_phase": {
+        "value": "0.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Mod3 Phase\" discrete raw_value=0 value=0.000  range=(0.0, 1.0, 0.001)>"
+      },
+      "mod3_play_mode": {
+        "value": "Loop ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Mod3 Play Mode\" discrete raw_value=0.333333 value=\"Loop \" (4 valid string values)>"
+      },
+      "mod3_type": {
+        "value": "Seq ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Mod3 Type\" discrete raw_value=1 value=\"Seq \" (2 valid string values)>"
+      },
+      "mod3_smooth": {
+        "value": "1.5",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Mod3 Smooth\" discrete raw_value=0.0586971 value=1.5  range=(1.0, 1000.0, ~3.5)>"
+      },
+      "mod3_steps": {
+        "value": "8.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Mod3 Steps\" discrete raw_value=0.428571 value=8  range=(2.0, 16.0, 1.0)>"
+      },
+      "mod4_warp": {
+        "value": "1.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Mod4 Warp\" discrete raw_value=0.5 value=1.00  range=(0.01, 100.0, ~0.4404651162790698)>"
+      },
+      "mod4_level": {
+        "value": "1.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Mod4 Level\" discrete raw_value=1 value=1.00  range=(0.0, 1.0, 0.01)>"
+      },
+      "mod4_rate_synced": {
+        "value": "1/16 ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Mod4 Rate Synced\" discrete raw_value=0.695652 value=\"1/16 \" (24 valid string values)>"
+      },
+      "mod4_rate": {
+        "value": "8.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Mod4 Rate\" discrete raw_value=0.787315 value=8.000 Hz range=(0.06, 30.0, ~0.08785207100591716)>"
+      },
+      "mod4_sync_on_off": {
+        "value": "Note ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Mod4 Sync On/Off\" discrete raw_value=0 value=\"Note \" (2 valid string values)>"
+      },
+      "mod4_trigger": {
+        "value": "Synced ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Mod4 Trigger\" discrete raw_value=0 value=\"Synced \" (5 valid string values)>"
+      },
+      "mod4_phase": {
+        "value": "0.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Mod4 Phase\" discrete raw_value=0 value=0.000  range=(0.0, 1.0, 0.001)>"
+      },
+      "mod4_play_mode": {
+        "value": "Loop ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Mod4 Play Mode\" discrete raw_value=0.333333 value=\"Loop \" (4 valid string values)>"
+      },
+      "mod4_type": {
+        "value": "Seq ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Mod4 Type\" discrete raw_value=1 value=\"Seq \" (2 valid string values)>"
+      },
+      "mod4_smooth": {
+        "value": "1.5",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Mod4 Smooth\" discrete raw_value=0.0586971 value=1.5  range=(1.0, 1000.0, ~3.5)>"
+      },
+      "mod4_steps": {
+        "value": "8.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Mod4 Steps\" discrete raw_value=0.428571 value=8  range=(2.0, 16.0, 1.0)>"
+      },
+      "am_attack": {
+        "value": "10.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"AM Attack\" discrete raw_value=0.5 value=10.0 ms range=(0.1, 1000.0, ~4.404651162790698)>"
+      },
+      "am_release": {
+        "value": "100.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"AM Release\" discrete raw_value=0.75 value=100.0 ms range=(0.1, 1000.0, ~4.404651162790698)>"
+      },
+      "am_level": {
+        "value": "1.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"AM Level\" discrete raw_value=0.5 value=1.00  range=(0.0, 2.0, 0.01)>"
+      },
+      "pt_smooth": {
+        "value": "10.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"PT Smooth\" discrete raw_value=0.333333 value=10.0  range=(1.0, 1000.0, ~3.5)>"
+      },
+      "pt_offset": {
+        "value": "0.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"PT Offset\" discrete raw_value=0.5 value=0.00  range=(-1.0, 1.0, 0.01)>"
+      },
+      "pt_level": {
+        "value": "1.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"PT Level\" discrete raw_value=0.5 value=1.00  range=(0.0, 2.0, 0.01)>"
+      },
+      "fr_smooth": {
+        "value": "10.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"FR Smooth\" discrete raw_value=0.333333 value=10.0  range=(1.0, 1000.0, ~3.5)>"
+      },
+      "fr_offset": {
+        "value": "0.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"FR Offset\" discrete raw_value=0.5 value=0.00  range=(-1.0, 1.0, 0.01)>"
+      },
+      "fr_level": {
+        "value": "1.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"FR Level\" discrete raw_value=0.5 value=1.00  range=(0.0, 2.0, 0.01)>"
+      },
+      "eq_band1_on_off": {
+        "value": "Off ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"EQ Band1 On/Off\" discrete raw_value=0 value=\"Off \" (2 valid string values)>"
+      },
+      "eq_band1_gain": {
+        "value": "0.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"EQ Band1 Gain\" discrete raw_value=0.5 value=0.0 dB range=(-30.0, 30.0, 0.1)>"
+      },
+      "eq_band1_freq": {
+        "value": "126.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"EQ Band1 Freq\" discrete raw_value=0.199835 value=126 Hz range=(20.0, 20000.0, ~56.0)>"
+      },
+      "eq_band1_q": {
+        "value": "1.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"EQ Band1 Q\" discrete raw_value=0.344342 value=1.00  range=(0.26, 13.0, ~0.03)>"
+      },
+      "eq_band1_type": {
+        "value": "LoCut ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"EQ Band1 Type\" discrete raw_value=0.75 value=\"LoCut \" (5 valid string values)>"
+      },
+      "eq_band2_on_off": {
+        "value": "Off ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"EQ Band2 On/Off\" discrete raw_value=0 value=\"Off \" (2 valid string values)>"
+      },
+      "eq_band2_gain": {
+        "value": "0.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"EQ Band2 Gain\" discrete raw_value=0.5 value=0.0 dB range=(-30.0, 30.0, 0.1)>"
+      },
+      "eq_band2_freq": {
+        "value": "525.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"EQ Band2 Freq\" discrete raw_value=0.39991 value=525 Hz range=(20.0, 20000.0, ~56.0)>"
+      },
+      "eq_band2_q": {
+        "value": "1.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"EQ Band2 Q\" discrete raw_value=0.344342 value=1.00  range=(0.26, 13.0, ~0.03)>"
+      },
+      "eq_band2_type": {
+        "value": "Bell ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"EQ Band2 Type\" discrete raw_value=0 value=\"Bell \" (5 valid string values)>"
+      },
+      "eq_band3_on_off": {
+        "value": "Off ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"EQ Band3 On/Off\" discrete raw_value=0 value=\"Off \" (2 valid string values)>"
+      },
+      "eq_band3_gain": {
+        "value": "0.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"EQ Band3 Gain\" discrete raw_value=0.5 value=0.0 dB range=(-30.0, 30.0, 0.1)>"
+      },
+      "eq_band3_freq": {
+        "value": "1904.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"EQ Band3 Freq\" discrete raw_value=0.600028 value=1904 Hz range=(20.0, 20000.0, ~56.0)>"
+      },
+      "eq_band3_q": {
+        "value": "1.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"EQ Band3 Q\" discrete raw_value=0.344342 value=1.00  range=(0.26, 13.0, ~0.03)>"
+      },
+      "eq_band3_type": {
+        "value": "Bell ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"EQ Band3 Type\" discrete raw_value=0 value=\"Bell \" (5 valid string values)>"
+      },
+      "eq_band4_on_off": {
+        "value": "Off ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"EQ Band4 On/Off\" discrete raw_value=0 value=\"Off \" (2 valid string values)>"
+      },
+      "eq_band4_gain": {
+        "value": "0.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"EQ Band4 Gain\" discrete raw_value=0.5 value=0.0 dB range=(-30.0, 30.0, 0.1)>"
+      },
+      "eq_band4_freq": {
+        "value": "6598.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"EQ Band4 Freq\" discrete raw_value=0.800013 value=6598 Hz range=(20.0, 20000.0, ~56.0)>"
+      },
+      "eq_band4_q": {
+        "value": "1.0",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"EQ Band4 Q\" discrete raw_value=0.344342 value=1.00  range=(0.26, 13.0, ~0.03)>"
+      },
+      "eq_band4_type": {
+        "value": "HiCut ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"EQ Band4 Type\" discrete raw_value=1 value=\"HiCut \" (5 valid string values)>"
+      },
+      "midi_out": {
+        "value": "Off ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"MIDI Out\" discrete raw_value=0 value=\"Off \" (2 valid string values)>"
+      },
+      "chord_map_on_off": {
+        "value": "Map on ",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Chord Map On/Off\" discrete raw_value=1 value=\"Map on \" (2 valid string values)>"
+      },
+      "pitch_bend": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Pitch Bend\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "after_touch": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"After Touch\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "bank_select": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Bank Select\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "modulation_wheel": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Modulation Wheel\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "breath_controller": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Breath Controller\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_3": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 3\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "foot_controller": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Foot Controller\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "portamento_time": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Portamento Time\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "data_entry": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Data Entry\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "channel_volume": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Channel Volume\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "balance": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Balance\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_9": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 9\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "pan_position": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Pan Position\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "expression_control": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Expression Control\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "effect_control_1": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Effect Control 1\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "effect_control_2": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Effect Control 2\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_14": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 14\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_15": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 15\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "general_control_1": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"General Control 1\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "general_control_2": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"General Control 2\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "general_control_3": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"General Control 3\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "general_control_4": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"General Control 4\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_20": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 20\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_21": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 21\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_22": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 22\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_23": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 23\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_24": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 24\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_25": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 25\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_26": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 26\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_27": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 27\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_28": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 28\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_29": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 29\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_30": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 30\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_31": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 31\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_32": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 32\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_33": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 33\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_34": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 34\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_35": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 35\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_36": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 36\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_37": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 37\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_39": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 39\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_40": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 40\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_41": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 41\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_42": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 42\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_43": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 43\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_44": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 44\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_45": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 45\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_46": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 46\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_47": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 47\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_48": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 48\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_49": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 49\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_50": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 50\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_51": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 51\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_52": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 52\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_53": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 53\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_54": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 54\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_55": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 55\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_56": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 56\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_57": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 57\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_58": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 58\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_59": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 59\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_60": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 60\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_61": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 61\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_62": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 62\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_63": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 63\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "sustain_pedal_on_off": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Sustain Pedal On/Off\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "portamento_on_off": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Portamento On/Off\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "sostenuto_pedal_on_off": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Sostenuto Pedal On/Off\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "soft_pedal_on_off": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Soft Pedal On/Off\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "legato_pedal_on_off": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Legato Pedal On/Off\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "hold2_pedal_on_off": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Hold2 Pedal On/Off\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "sound_variation": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Sound Variation\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "timbre": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Timbre\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "release_time": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Release Time\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "attack_time": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Attack Time\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "brightness": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Brightness\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "sound_control_6": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Sound Control 6\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "sound_control_7": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Sound Control 7\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "sound_control_8": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Sound Control 8\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "sound_control_9": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Sound Control 9\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "sound_control_10": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Sound Control 10\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "general_control_5": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"General Control 5\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "general_control_6": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"General Control 6\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "general_control_7": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"General Control 7\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "general_control_8": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"General Control 8\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "portamento_source": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Portamento Source\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_85": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 85\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_86": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 86\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_87": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 87\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_88": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 88\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_89": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 89\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_90": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 90\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "reverb_depth": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Reverb Depth\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "tremolo_depth": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Tremolo Depth\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "chorus_depth": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Chorus Depth\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "celeste_depth": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Celeste Depth\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "phaser_depth": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Phaser Depth\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "data_increment": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Data Increment\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "data_decrement": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Data Decrement\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "nrpn_1": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"NRPN 1\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "nrpn_2": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"NRPN 2\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "rpn_1": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"RPN 1\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "rpn_2": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"RPN 2\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_102": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 102\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_103": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 103\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_104": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 104\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_105": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 105\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_106": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 106\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_107": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 107\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_108": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 108\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_109": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 109\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_110": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 110\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_111": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 111\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_112": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 112\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_113": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 113\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_114": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 114\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_115": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 115\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_116": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 116\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_117": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 117\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_118": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 118\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "control_119": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Control 119\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "all_sound_off": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"All Sound Off\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "reset_all": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Reset All\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "local_control_on_off": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Local Control On/Off\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "all_notes_off": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"All Notes Off\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "omni_mode_off": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Omni Mode Off\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "omni_mode_on": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Omni Mode On\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "mono_mode_on": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Mono Mode On\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      },
+      "poly_mode_on": {
+        "value": "",
+        "descriptor": "<pedalboard.AudioProcessorParameter name=\"Poly Mode On\" discrete raw_value=0 value=\"\" (1 valid string value)>"
+      }
+    },
+    "candidate_controls": {
+      "voice_source": 0,
+      "synth_source": 0,
+      "note_source": 0,
+      "tune1": 0,
+      "tune2": 0,
+      "level1": 0,
+      "level2": -60,
+      "formant1": 0,
+      "formant2": 0,
+      "wet": 0,
+      "dry_voice": -60,
+      "dry_synth": -60,
+      "sibilance": -60,
+      "mic": 0,
+      "output": 0,
+      "lfo_depth": 0,
+      "chord": 0,
+      "arp": 0,
+      "focus": 3700,
+      "resonance": 1.452,
+      "speed": 1.5,
+      "attack": 4,
+      "release": 10,
+      "pan1": 0
+    },
+    "parameter_atol": 0.1,
+    "review_notes": "Discovered OVox Stereo V17 controls. Exact enum spaces retained. Raw mute 0 means -infinity dB; all other numeric settings use physical units with 0.1 tolerance. Readbacks verified at capture. ORS is not assumed to be a filter bank; oscillator shapes and pitch policies differ. Baseline only."
+  },
+  "sample_rate": 48000,
+  "block_size": 128,
+  "candidate_sha256": "1ed978f852fdcf1e5ec844d2f5a4708c63ac098f3250cbdf7bea15bdf6400f35",
+  "renderer_sha256": "6a7875653e231e3432c215a26e5cf5c68c0c7d2bb070429414bb33b0f52d6d8e",
+  "reset": "candidate fresh; reference manually reset between cases in one host instance",
+  "preroll_seconds": 0.25,
+  "tail_seconds": 0.75,
+  "latency_policy": "raw timing; no gain, delay or polarity fitting",
+  "reference_archive": "/Users/cnolet/Documents/ChatGPT/TalkForge/talkforge-mpc/measurements/ovox-neutral-002/reference",
+  "status": "measured",
+  "cases": [
+    {
+      "case": "vowel",
+      "input_sha256": "1a784475c68d41d95fdac90cc35276c2a7aa1129403d5e81a367ad0edad81b65",
+      "candidate_sha256": "71f6224d042b88d8c63ed8f175b3775850db5ccde0421063ed45eb0c72ee710e",
+      "reported_reference_latency": 0,
+      "raw": {
+        "original_frames": 144000,
+        "compared_frames": 144000,
+        "candidate_offset_frames": 0,
+        "sample_rate": 48000,
+        "reference": {
+          "rms_dbfs": -30.107388864597816,
+          "peak_dbfs": -16.538799954394218,
+          "dc_per_channel": [
+            -1.9089264242211357e-05,
+            -1.9089264242211357e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -30.88850595779605,
+          "peak_dbfs": -23.410288460227775,
+          "dc_per_channel": [
+            -0.0006958909216336906,
+            -0.0006958909216336906
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -26.228167090351974,
+        "snr_db": -3.879221774245841,
+        "correlation": -0.33238897656645794,
+        "level_delta_db": -0.7811170931982332,
+        "envelope_rmse": 0.0032462181989103556,
+        "spectral_magnitude_rmse_db": 11.643670020644304,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      }
+    },
+    {
+      "case": "tone",
+      "input_sha256": "6542bf3cac9b1b34f55edfa70b9d3d420834cd0841a9b42350a8f326612ddd7c",
+      "candidate_sha256": "271f53a16e851ef714a5045e945d06fa67fac610d3d62ae087a123c53d8c72e3",
+      "reported_reference_latency": 0,
+      "raw": {
+        "original_frames": 144000,
+        "compared_frames": 144000,
+        "candidate_offset_frames": 0,
+        "sample_rate": 48000,
+        "reference": {
+          "rms_dbfs": -31.28218190720029,
+          "peak_dbfs": -23.673446317206718,
+          "dc_per_channel": [
+            0.00013449268590193242,
+            0.00013449268590193242
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -31.325391294655685,
+          "peak_dbfs": -25.059372618666345,
+          "dc_per_channel": [
+            -3.870169530273415e-05,
+            -3.870169530273415e-05
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -26.88398102129515,
+        "snr_db": -4.398200885905143,
+        "correlation": -0.38339639608088383,
+        "level_delta_db": -0.04320938745539493,
+        "envelope_rmse": 0.0014999910490587354,
+        "spectral_magnitude_rmse_db": 15.206447850020355,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      }
+    },
+    {
+      "case": "noise",
+      "input_sha256": "c2e15a0d871dc5f42e913bd52a386670818bf677f963bcb2707a4e1fc73c1fe1",
+      "candidate_sha256": "a9f4f19597c31532188fcbfd7c219028f040c9b8d83e8b9220e0b4cf2d15bc60",
+      "reported_reference_latency": 0,
+      "raw": {
+        "original_frames": 144000,
+        "compared_frames": 144000,
+        "candidate_offset_frames": 0,
+        "sample_rate": 48000,
+        "reference": {
+          "rms_dbfs": -33.693829774712015,
+          "peak_dbfs": -12.141641222346264,
+          "dc_per_channel": [
+            1.1253445109105087e-06,
+            1.1253445109105087e-06
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "candidate": {
+          "rms_dbfs": -40.93607018882335,
+          "peak_dbfs": -19.785038524405667,
+          "dc_per_channel": [
+            -6.982779723330168e-07,
+            -6.982779723330168e-07
+          ],
+          "clipped_samples": 0,
+          "silent": false
+        },
+        "residual_rms_dbfs": -33.027114923253095,
+        "snr_db": -0.6667148514589167,
+        "correlation": 0.026213786303716548,
+        "level_delta_db": -7.242240414111336,
+        "envelope_rmse": 0.011907381005585194,
+        "spectral_magnitude_rmse_db": 8.357498495352655,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      }
+    },
+    {
+      "case": "silence",
+      "input_sha256": "07f6dbb7fd8cbe0bf59954a74c2040a8bf1fdf165869b887ddeb9a950b8a3d81",
+      "candidate_sha256": "07f6dbb7fd8cbe0bf59954a74c2040a8bf1fdf165869b887ddeb9a950b8a3d81",
+      "reported_reference_latency": 0,
+      "raw": {
+        "original_frames": 144000,
+        "compared_frames": 144000,
+        "candidate_offset_frames": 0,
+        "sample_rate": 48000,
+        "reference": {
+          "rms_dbfs": -240.0,
+          "peak_dbfs": -240.0,
+          "dc_per_channel": [
+            0.0,
+            0.0
+          ],
+          "clipped_samples": 0,
+          "silent": true
+        },
+        "candidate": {
+          "rms_dbfs": -240.0,
+          "peak_dbfs": -240.0,
+          "dc_per_channel": [
+            0.0,
+            0.0
+          ],
+          "clipped_samples": 0,
+          "silent": true
+        },
+        "residual_rms_dbfs": -240.0,
+        "snr_db": null,
+        "correlation": null,
+        "level_delta_db": 0.0,
+        "envelope_rmse": 0.0,
+        "spectral_magnitude_rmse_db": null,
+        "normalization": "none",
+        "status": "measurement_only_not_a_compatibility_verdict"
+      }
+    }
+  ]
+}

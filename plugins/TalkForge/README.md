@@ -1,3 +1,3 @@
 # TalkForge
 
-See the [repository README](../../README.md) for usage, skeleton limitations, building and installation. This project is part of the paired FreqHeads TalkForge system.
+Six-page voice-driven resynthesis effect with two internal carrier layers and optional TalkForge Send routing. Build through the repository's `scripts/build.py`; see the root README and `docs/DSP_LAB.md` for scope and reference measurements.
