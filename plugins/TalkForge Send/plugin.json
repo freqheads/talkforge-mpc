@@ -1,0 +1,34 @@
+{
+  "name": "TalkForge Send",
+  "manufacturer": "FreqHeads",
+  "version": "0.1.0",
+  "sdk-version": "1.2",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "FKFL",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "shortName": "TalkForge Se",
+  "knobs": [
+    {
+      "parameter": 0,
+      "label": "Send"
+    },
+    {
+      "parameter": 1,
+      "label": "Bus"
+    },
+    {
+      "parameter": 2,
+      "label": "TrackOut"
+    }
+  ],
+  "shiftKnobs": [],
+  "file32": "VST/talkforge-send-arm32.so",
+  "file64": "VST/talkforge-send-arm64.so",
+  "description": "Companion voice send for TalkForge.",
+  "author": "FreqHeads",
+  "url": "https://github.com/freqheads/talkforge-mpc",
+  "license": "MIT"
+}

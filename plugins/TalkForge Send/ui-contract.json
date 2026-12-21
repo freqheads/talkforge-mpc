@@ -1,0 +1,38 @@
+[
+  {
+    "page": "SEND",
+    "parameters": [
+      "send",
+      "bus",
+      "track_output"
+    ],
+    "bounds": [
+      [
+        40,
+        156,
+        928,
+        72
+      ],
+      [
+        144,
+        292,
+        736,
+        188
+      ]
+    ]
+  },
+  {
+    "page": "SETUP",
+    "parameters": [
+      "bus"
+    ],
+    "bounds": [
+      [
+        40,
+        168,
+        928,
+        72
+      ]
+    ]
+  }
+]

@@ -1,0 +1,1 @@
+The official FreqHeads logo was supplied by the owner and reused unchanged from their existing FreqHeads plugin assets. The skin scales the original PNG at display time; it is not a redrawn approximation. Brand artwork is FreqHeads property and is excluded from the MIT code license.

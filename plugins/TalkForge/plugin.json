@@ -1,0 +1,47 @@
+{
+  "name": "TalkForge",
+  "manufacturer": "FreqHeads",
+  "version": "0.1.0",
+  "sdk-version": "1.2",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "FsnF",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "shortName": "TalkForge",
+  "knobs": [
+    {
+      "parameter": 1,
+      "label": "Mic"
+    },
+    {
+      "parameter": 2,
+      "label": "Inst"
+    },
+    {
+      "parameter": 3,
+      "label": "Mode"
+    }
+  ],
+  "shiftKnobs": [
+    {
+      "parameter": 0,
+      "label": "Output"
+    },
+    {
+      "parameter": 4,
+      "label": "Bus"
+    },
+    {
+      "parameter": 21,
+      "label": "Missing"
+    }
+  ],
+  "file32": "VST/talkforge-arm32.so",
+  "file64": "VST/talkforge-arm64.so",
+  "description": "Two-plugin voice routing and Talker-inspired DSP skeleton; not a matched emulation.",
+  "author": "FreqHeads",
+  "url": "https://github.com/freqheads/talkforge-mpc",
+  "license": "MIT"
+}

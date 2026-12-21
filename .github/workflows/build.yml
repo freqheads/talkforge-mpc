@@ -1,0 +1,36 @@
+name: Build and test TalkForge
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python scripts/build.py --native --toolchain gcc
+      - run: cmake -S . -B build && cmake --build build && ctest --test-dir build --output-on-failure
+      - run: .sdk-tools/host_sim plugins/TalkForge/build/native/talkforge.so test --seconds 2 --block 32
+      - run: .sdk-tools/host_sim 'plugins/TalkForge Send/build/native/talkforge-send.so' test --seconds 2 --block 512
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-skin-previews
+          path: plugins/*/build/preview/TUI-*.png
+  standalone:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements-dev.txt ziglang==0.13.0
+      - run: ZIG=$(command -v python) python scripts/build.py
+      - run: python tools/package.py plugins/TalkForge --out artifacts
+      - run: python tools/package.py 'plugins/TalkForge Send' --out artifacts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: talkforge-mpc-arm32-arm64
+          path: artifacts/*.zip
