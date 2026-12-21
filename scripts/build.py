@@ -18,7 +18,7 @@ def main():
         project=ROOT/'plugins'/name
         command=['tools/build.py',str(project),'--toolchain',args.toolchain]
         if args.native:command+=['--target','native']
-        run(*command)
+        run('-m','dsp_lab.cpp',ROOT,*command[1:])
         if args.native:assemble_preview(project)
         else:
             marker=project/'build'/f'FreqHeads - VST - {name}'/'NATIVE-PREVIEW-ONLY.txt';marker.unlink(missing_ok=True)

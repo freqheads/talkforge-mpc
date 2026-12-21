@@ -1,0 +1,12 @@
+{
+  "status": "unreviewed",
+  "reference_controls": {},
+  "candidate_controls": {
+    "voice_source": 0, "synth_source": 0, "note_source": 0,
+    "tune1": 0, "tune2": 0, "level1": 0, "level2": -60,
+    "formant1": 0, "formant2": 0, "wet": 0, "dry_voice": -60,
+    "dry_synth": -60, "sibilance": -60, "mic": 0, "output": 0,
+    "lfo_depth": 0, "chord": 0, "arp": 0
+  },
+  "review_notes": "Populate exact Waves host controls and all defaults from discover, disable FX/correction/modulation, then mark reviewed. No fabricated parameter mapping."
+}

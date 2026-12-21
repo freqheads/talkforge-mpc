@@ -109,7 +109,46 @@ enum Index {
     carrier_wave_29 = 103,
     carrier_wave_30 = 104,
     carrier_wave_31 = 105,
-    count = 106
+    voice_source = 106,
+    synth_source = 107,
+    note_source = 108,
+    fixed_note = 109,
+    root = 110,
+    scale = 111,
+    glide = 112,
+    tracking = 113,
+    tune1 = 114,
+    tune2 = 115,
+    formant1 = 116,
+    formant2 = 117,
+    level1 = 118,
+    level2 = 119,
+    wave1 = 120,
+    wave2 = 121,
+    fine1 = 122,
+    fine2 = 123,
+    width1 = 124,
+    width2 = 125,
+    focus = 126,
+    resonance = 127,
+    speed = 128,
+    dynamics = 129,
+    dry_voice = 130,
+    dry_synth = 131,
+    wet = 132,
+    sibilance = 133,
+    pan1 = 134,
+    pan2 = 135,
+    lfo_rate = 136,
+    lfo_depth = 137,
+    lfo_target = 138,
+    env_depth = 139,
+    chord = 140,
+    arp_rate = 141,
+    arp = 142,
+    detected_note = 143,
+    pitch_confidence = 144,
+    count = 145
 };
 inline void declare(mpc::Plugin& plugin) {
     plugin.addParam(mpc::floatParam("output","Effect Out",-60.0f,12.0f,-1.0f,"dB",1));
@@ -218,5 +257,44 @@ inline void declare(mpc::Plugin& plugin) {
     { auto p=mpc::floatParam("carrier_wave_29","Carrier 30",0.0f,1.0f,0.0f,"",3); p.automatable=false; p.readOnly=true; plugin.addParam(p); }
     { auto p=mpc::floatParam("carrier_wave_30","Carrier 31",0.0f,1.0f,0.0f,"",3); p.automatable=false; p.readOnly=true; plugin.addParam(p); }
     { auto p=mpc::floatParam("carrier_wave_31","Carrier 32",0.0f,1.0f,0.0f,"",3); p.automatable=false; p.readOnly=true; plugin.addParam(p); }
+    plugin.addParam(mpc::choiceParam("voice_source","Voice Input",{"Track","Send Bus"},0));
+    plugin.addParam(mpc::choiceParam("synth_source","Synth Input",{"Internal","Track"},0));
+    plugin.addParam(mpc::choiceParam("note_source","Note Source",{"Voice","Fixed","MIDI","Auto"},0));
+    plugin.addParam(mpc::floatParam("fixed_note","Fixed Note",36.0f,84.0f,60.0f,"MIDI",0));
+    plugin.addParam(mpc::choiceParam("root","Root",{"C","C#","D","D#","E","F","F#","G","G#","A","A#","B"},0));
+    plugin.addParam(mpc::choiceParam("scale","Scale",{"Chromatic","Major","Minor","Pentatonic"},0));
+    plugin.addParam(mpc::logParam("glide","Glide",1.0f,500.0f,35.0f,"ms",0));
+    plugin.addParam(mpc::floatParam("tracking","Confidence",0.2f,0.95f,0.65f,"",2));
+    plugin.addParam(mpc::floatParam("tune1","Layer 1 Tune",-24.0f,24.0f,0.0f,"st",0));
+    plugin.addParam(mpc::floatParam("tune2","Layer 2 Tune",-24.0f,24.0f,12.0f,"st",0));
+    plugin.addParam(mpc::floatParam("formant1","Layer 1 Formant",-12.0f,12.0f,0.0f,"st",1));
+    plugin.addParam(mpc::floatParam("formant2","Layer 2 Formant",-12.0f,12.0f,0.0f,"st",1));
+    plugin.addParam(mpc::floatParam("level1","Layer 1 Gain",-60.0f,6.0f,0.0f,"dB",1));
+    plugin.addParam(mpc::floatParam("level2","Layer 2 Gain",-60.0f,6.0f,-12.0f,"dB",1));
+    plugin.addParam(mpc::choiceParam("wave1","Layer 1 Shape",{"Sine","Triangle","Saw","Pulse"},2));
+    plugin.addParam(mpc::choiceParam("wave2","Layer 2 Shape",{"Sine","Triangle","Saw","Pulse"},3));
+    plugin.addParam(mpc::floatParam("fine1","Layer 1 Fine",-100.0f,100.0f,0.0f,"ct",0));
+    plugin.addParam(mpc::floatParam("fine2","Layer 2 Fine",-100.0f,100.0f,7.0f,"ct",0));
+    plugin.addParam(mpc::floatParam("width1","Layer 1 Pulse",5.0f,95.0f,50.0f,"%",0));
+    plugin.addParam(mpc::floatParam("width2","Layer 2 Pulse",5.0f,95.0f,50.0f,"%",0));
+    plugin.addParam(mpc::logParam("focus","Focus",500.0f,5000.0f,1800.0f,"Hz",0));
+    plugin.addParam(mpc::floatParam("resonance","Formant Q",0.3f,4.0f,1.4f,"",2));
+    plugin.addParam(mpc::logParam("speed","Formant Speed",0.1f,500.0f,10.0f,"ms",1));
+    plugin.addParam(mpc::floatParam("dynamics","Voice Dynamics",0.0f,200.0f,100.0f,"%",0));
+    plugin.addParam(mpc::floatParam("dry_voice","Voice",-60.0f,6.0f,-60.0f,"dB",1));
+    plugin.addParam(mpc::floatParam("dry_synth","Synth",-60.0f,6.0f,-60.0f,"dB",1));
+    plugin.addParam(mpc::floatParam("wet","Resynth",-60.0f,6.0f,0.0f,"dB",1));
+    plugin.addParam(mpc::floatParam("sibilance","Sibilance",-60.0f,6.0f,-18.0f,"dB",1));
+    plugin.addParam(mpc::floatParam("pan1","Layer 1 Pan",-100.0f,100.0f,-15.0f,"%",0));
+    plugin.addParam(mpc::floatParam("pan2","Layer 2 Pan",-100.0f,100.0f,15.0f,"%",0));
+    plugin.addParam(mpc::logParam("lfo_rate","LFO Rate",0.05f,20.0f,0.5f,"Hz",2));
+    plugin.addParam(mpc::floatParam("lfo_depth","LFO Amount",0.0f,100.0f,0.0f,"%",0));
+    plugin.addParam(mpc::choiceParam("lfo_target","LFO Target",{"Formant","Pitch","Pan"},0));
+    plugin.addParam(mpc::floatParam("env_depth","Envelope Amount",-12.0f,12.0f,0.0f,"st",1));
+    plugin.addParam(mpc::choiceParam("chord","Chord",{"Single","Octave","Fifth","Major","Minor"},0));
+    plugin.addParam(mpc::logParam("arp_rate","Arp Rate",0.25f,16.0f,2.0f,"Hz",2));
+    plugin.addParam(mpc::choiceParam("arp","Arpeggiator",{"Off","Up","Down"},0));
+    { auto p=mpc::floatParam("detected_note","Detected Note",0.0f,127.0f,0.0f,"MIDI",1); p.automatable=false; p.readOnly=true; plugin.addParam(p); }
+    { auto p=mpc::floatParam("pitch_confidence","Pitch Confidence",0.0f,1.0f,0.0f,"",2); p.automatable=false; p.readOnly=true; plugin.addParam(p); }
 }
 } // namespace controls

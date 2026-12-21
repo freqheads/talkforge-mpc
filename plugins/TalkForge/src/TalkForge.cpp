@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Voice from TalkForge Send + this track's stereo instrument -> DSP skeleton -> output.
+// Voice from TalkForge Send + this track's stereo instrument -> dual-layer resynthesis -> output.
 #include "mpc_plugin.h"
 #include "dsp/smoother.h"
 #include "Parameters.h"
@@ -11,11 +11,20 @@ class TalkForge final : public mpc::Plugin {
 public:
     TalkForge():mpc::Plugin(info()) {
         controls::declare(*this);
-        const char* names[]={"NuVo","NuWah","TazMania","TalkBox","Alien","AutoTalk"};
-        for(int i=0;i<6;++i)addProgram(names[i],{-1.f,-6.f,-9.f,float(i)});
+        const char* names[]={"Vocal Resynth","Octave Bloom","Fifth Circuit","Low Machine","Wide Pulse","External Carrier"};
+        for(int i=0;i<6;++i){
+            std::vector<float> values;for(int p=0;p<numParams();++p)values.push_back(param(p).def);
+            values[controls::tune2]=i==2?7.f:i==3?-12.f:12.f;
+            values[controls::formant1]=i==3?-4.f:0.f;
+            values[controls::formant2]=i==1?3.f:0.f;
+            values[controls::wave1]=i==4?3.f:2.f;
+            values[controls::synth_source]=i==5?1.f:0.f;
+            values[controls::voice_source]=i==5?1.f:0.f;
+            addProgram(names[i],values);
+        }
     }
     static mpc::PluginInfo info() {
-        mpc::PluginInfo p; p.name="TalkForge";p.vendor="FreqHeads";p.uniqueId=MPC_FOURCC('F','s','n','F');p.version=100;p.numInputs=p.numOutputs=2;return p;
+        mpc::PluginInfo p; p.name="TalkForge";p.vendor="FreqHeads";p.uniqueId=MPC_FOURCC('F','s','n','F');p.version=200;p.numInputs=p.numOutputs=2;p.wantsMidi=true;return p;
     }
     void prepare(double rate,int maxBlock) override {
         rate_=rate; voice_.assign(std::max(maxBlock,512),0.f);
@@ -27,17 +36,24 @@ public:
         engine_.reset();voiceAnalysis_.clear();carrierAnalysis_.clear();
         micGain_.snap(db(get(mic)));instrumentGain_.snap(db(get(instrument)));outputGain_.snap(db(get(output)));
         bus_.releaseReceiver();
-        for(int i=input_peak;i<controls::count;++i)publish(i,0);
+        for(int i=input_peak;i<=carrier_wave_31;++i)publish(i,0);
+        publish(detected_note,0);publish(pitch_confidence,0);
     }
     void process(mpc::ProcessContext& c) override {
         if(c.numFrames<=0)return;
         bus_.selectReceiver(unsigned(getInt(bus)));
         micGain_.setTarget(db(get(mic)));instrumentGain_.setTarget(db(get(instrument)));outputGain_.setTarget(db(get(output)));
         talkforge::EngineSettings s;
-        s.mode=talkforge::Mode(getInt(mode));s.conditioning=getBool(conditioning);s.preShaping=getBool(pre_shaping);s.formantShaping=getBool(shaping);
         s.highPass=get(high_pass);s.gate=get(gate);s.attack=get(attack);s.release=get(release);
-        s.lowCut=get(low_cut);s.highCut=get(high_cut);s.drive=get(drive);s.tone=get(tone);
-        s.shift=get(shift);s.tilt=get(tilt);s.emphasis=get(emphasis);s.smoothing=get(smoothing);engine_.configure(s);
+        s.tune1=get(tune1);s.tune2=get(tune2);s.formant1=get(formant1);s.formant2=get(formant2);
+        s.level1=get(level1);s.level2=get(level2);s.wave1=getInt(wave1);s.wave2=getInt(wave2);
+        s.fine1=get(fine1);s.fine2=get(fine2);s.width1=get(width1);s.width2=get(width2);
+        s.pan1=get(pan1);s.pan2=get(pan2);s.focus=get(focus);s.resonance=get(resonance);
+        s.speed=get(speed);s.dynamics=get(dynamics);s.dryVoice=get(dry_voice);s.drySynth=get(dry_synth);s.wet=get(wet);s.sibilance=get(sibilance);
+        s.synthSource=getInt(synth_source);s.noteSource=getInt(note_source);s.fixedNote=get(fixed_note);
+        s.root=getInt(root);s.scale=getInt(scale);s.chord=getInt(chord);s.arp=getInt(arp);s.arpRate=get(arp_rate);
+        s.glide=get(glide);s.tracking=get(tracking);s.lfoRate=get(lfo_rate);s.lfoDepth=get(lfo_depth);s.lfoTarget=getInt(lfo_target);s.envDepth=get(env_depth);
+        engine_.configure(s);int midiEvent=0;
         voiceAnalysis_.begin();carrierAnalysis_.begin();float outPeak=0;unsigned received=0;
         for(int base=0;base<c.numFrames;) {
             const int n=std::min(int(voice_.size()),c.numFrames-base);
@@ -46,10 +62,11 @@ public:
                 const int at=base+i;
                 const float l=input(c,0,at),r=input(c,1,at);
                 const float mg=micGain_.process(),ig=instrumentGain_.process(),og=outputGain_.process();
-                const float v=voice_[i]*mg;
+                while(midiEvent<c.numMidiEvents&&c.midi[midiEvent].sampleOffset<=at){const auto& e=c.midi[midiEvent++];engine_.midi(e.data[0],e.data[1],e.data[2]);}
+                const float v=(getInt(voice_source)==0?(l+r)*.5f:voice_[i])*mg;
                 talkforge::Stereo carrier{l*ig,r*ig};
                 auto wet=engine_.process(v,carrier);
-                if(valid!=unsigned(n))wet=getInt(missing)==1?carrier:talkforge::Stereo{};
+                if(getInt(voice_source)==1&&valid!=unsigned(n))wet=getInt(missing)==1?carrier:talkforge::Stereo{};
                 const float ol=finite(wet.left*og),orr=finite(wet.right*og);
                 if(c.numOutputs>0)c.outputs[0][at]=ol;
                 if(c.numOutputs>1)c.outputs[1][at]=orr;
@@ -60,7 +77,8 @@ public:
         }
         voiceAnalysis_.end(c.numFrames);carrierAnalysis_.end(c.numFrames);
         publish(input_peak,std::min(1.f,voiceAnalysis_.peak));publish(instrument_peak,std::min(1.f,carrierAnalysis_.peak));publish(output_peak,std::min(1.f,outPeak));
-        publish(connection,!bus_.available()?3.f:received?1.f:0.f);
+        publish(connection,getInt(voice_source)==0?1.f:!bus_.available()?3.f:received?1.f:0.f);
+        publish(detected_note,engine_.detectedNote());publish(pitch_confidence,engine_.confidence());
         for(int i=0;i<16;++i)publish(band_0+i,std::min(1.f,voiceAnalysis_.levels[i]*4.f));
         for(int i=0;i<32;++i){publish(voice_wave_0+i,voiceAnalysis_.wave[i]);publish(carrier_wave_0+i,carrierAnalysis_.wave[i]);}
     }

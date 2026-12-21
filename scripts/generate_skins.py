@@ -12,8 +12,8 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'tools'))
 import gen_ui as u
 O=u.obj
-AMBER=(255,180,25,255); TEXT='fff4f2eb'; MUTED='ffbcbcc0'
-STYLE=dict(accent='ffffb419',background='ff202022',text=TEXT,muted=MUTED)
+AMBER=(229,99,137,255); TEXT='ffeceaf2'; MUTED='ffa8a5b5'
+STYLE=dict(accent='ffe56389',background='ff17171f',text=TEXT,muted=MUTED)
 FRAMES=49
 def font(n,bold=False):return ImageFont.truetype(str(ROOT/'tools/fonts'/('TitilliumWeb-SemiBold.ttf' if bold else 'TitilliumWeb-Regular.ttf')),n)
 def rect(x,y,w,h):return f'{x} {y} {w} {h}'
@@ -28,32 +28,32 @@ def label(name,text,bounds,size=24,colour=TEXT,param=0,kind='Text',center=False)
 def pic(name,file,bounds,param=0,frames=1,invalidating=None):return u.entry(name,'Image',image_data(file,frames),bounds,'No','Show','Always',remap=[('Data',f'Parameter {param}')],invalidating=invalidating)
 def panel(draw,box):draw.rounded_rectangle(box,radius=12,fill=(31,31,33,230),outline=(99,99,101,255),width=2)
 def write_texture(out):
-    rng=np.random.default_rng(22)
-    base=np.zeros((628,1280,4),dtype=np.uint8);noise=rng.normal(0,1,(628,1))+rng.normal(0,.55,(628,1280))
-    for c,v in enumerate([33,33,35]):base[:,:,c]=np.clip(v+noise,0,255)
-    base[:,:,3]=255
-    im=Image.fromarray(base);d=ImageDraw.Draw(im)
-    d.line((0,88,1280,88),fill=(78,78,80),width=1)
+    im=Image.new('RGBA',(1280,628),(23,23,31,255));d=ImageDraw.Draw(im)
+    for y in range(90,628):
+        v=int(26+8*y/628);d.line((0,y,1280,y),fill=(v,v,v+9,255))
+    d.line((24,88,1256,88),fill=(76,74,91,255),width=1)
+    # Original perspective grid; no Waves artwork is reused.
+    for x in range(-800,2200,100):d.line((640,260,x,628),fill=(32,65,75,255),width=1)
+    for y in [420,452,492,544,612]:d.line((0,y,1280,y),fill=(32,65,75,255),width=1)
     im.save(out/'surface.png')
-def knob_strip(out,size,bipolar=False):
-    yy,xx=np.mgrid[0:size,0:size];cx=cy=(size-1)/2;r=np.hypot(xx-cx,yy-cy);t=np.arctan2(yy-cy,xx-cx)
-    radius=size*.36;face=r<radius;rim=(r<radius+size*.06)&~face
-    light=152+39*np.cos(2*t+.25)+19*np.cos(t-1)+1.2*np.sin(r*5.5)+.4*np.sin(r*15)
-    base=np.zeros((size,size,4),dtype=np.uint8)
-    for c in range(3):base[:,:,c]=np.where(face,np.clip(light+c*1.2,0,255),np.where(rim,25+13*np.cos(t*72),0)).astype('uint8')
-    base[:,:,3]=np.where(face|rim,255,0)
-    frame0=Image.fromarray(base)
-    canvas=Image.new('RGBA',(size,size*FRAMES))
+def knob_strip(out,size,bipolar=False,violet=False):
+    canvas=Image.new('RGBA',(size,size*FRAMES));cx=(size-1)/2;pad=size*.12
     for i in range(FRAMES):
-        f=frame0.copy();d=ImageDraw.Draw(f);b=size*.035;end=135+270*i/(FRAMES-1)
-        d.arc((b,b,size-b,size-b),135,405,fill=(61,61,66,255),width=max(4,size//30))
-        start=270 if bipolar else 135
-        if abs(end-start)>.1:d.arc((b,b,size-b,size-b),min(start,end),max(start,end),fill=AMBER,width=max(4,size//30))
-        d.ellipse((cx-radius,cy-radius,cx+radius,cy+radius),outline=(215,215,220,255),width=1)
-        angle=math.radians(end);inner=radius*.52;outer=radius*.9
-        d.line((cx+inner*math.cos(angle),cy+inner*math.sin(angle),cx+outer*math.cos(angle),cy+outer*math.sin(angle)),fill=(250,250,245,255),width=max(3,size//45))
-        canvas.alpha_composite(f,(0,i*size))
-    canvas.save(out/f'knob-{size}-{"bi" if bipolar else "uni"}.png')
+        im=Image.new('RGBA',(size,size));d=ImageDraw.Draw(im);end=135+270*i/(FRAMES-1)
+        d.ellipse((pad+2,pad+7,size-pad+2,size-pad+7),fill=(5,5,9,200))
+        d.ellipse((pad,pad,size-pad,size-pad),fill=(19,19,26,255),outline=(95,89,108,255),width=2)
+        d.arc((3,3,size-4,size-4),135,405,fill=(71,66,84,255),width=5)
+        a=270 if bipolar else 135
+        if abs(end-a)>.01:d.arc((3,3,size-4,size-4),min(a,end),max(a,end),fill=(179,146,209,255) if violet else AMBER,width=5)
+        inset=pad+size*.065
+        for y in range(int(inset),int(size-inset)):
+            # Pink and mauve family, matching the dual-layer visual hierarchy.
+            t=(y-inset)/(size-2*inset);color=(int(146-37*t),int(101-20*t),int(169-34*t),255) if violet else (int(193-54*t),int(76-15*t),int(117-18*t),255)
+            half=math.sqrt(max(0,((size-2*inset)/2)**2-(y-cx)**2));d.line((cx-half,y,cx+half,y),fill=color)
+        angle=math.radians(end);r=size*.29
+        d.line((cx, cx,cx+r*math.cos(angle),cx+r*math.sin(angle)),fill=(14,13,22,255),width=max(3,size//30))
+        canvas.alpha_composite(im,(0,i*size))
+    canvas.save(out/f'{"violet-" if violet else ""}knob-{size}-{"bi" if bipolar else "uni"}.png')
 def fader_strip(out,w,h):
     im=Image.new('RGBA',(w,h*FRAMES))
     for i in range(FRAMES):
@@ -78,7 +78,7 @@ def telemetry_strips(out):
         for i in range(FRAMES):
             d=ImageDraw.Draw(im);y0=i*h;level=i/(FRAMES-1)
             if name=='spectrum':
-                d.rectangle((0,y0,w-1,y0+h-1),fill=(18,18,20,255));top=y0+h-int((h-8)*level)
+                d.rectangle((0,y0,w-1,y0+h-1),fill=(18,22,22,255));top=y0+h-int((h-8)*level)
                 if level:d.rectangle((1,top,w-2,y0+h-1),fill=AMBER);d.line((0,max(y0,top-5),w-1,max(y0,top-5)),fill=(255,215,100,255),width=2)
             elif name=='wave':
                 mid=y0+h//2;amp=max(1,int((h//2-2)*level));d.rounded_rectangle((2,mid-amp,w-3,mid+amp),radius=2,fill=AMBER)
@@ -90,8 +90,9 @@ def build(name):
     project=ROOT/'plugins'/name;out=project/'skins';out.mkdir(exist_ok=True)
     specs=json.loads((project/'parameters.json').read_text());P={p['id']:i for i,p in enumerate(specs)}
     write_texture(out)
-    for size in [136,176]:
-        for bi in [False,True]:knob_strip(out,size,bi)
+    for size in [128,136,176]:
+        for bi in [False,True]:
+            knob_strip(out,size,bi);knob_strip(out,size,bi,True)
     for w,h in [(176,64),(680,80)]:fader_strip(out,w,h)
     for w,h in [(928,72),(464,72),(928,64),(440,64),(288,64),(760,72),(224,64),(280,64)]:
         for on in [False,True]:button(out,w,h,on)
@@ -99,7 +100,7 @@ def build(name):
     Image.new('RGBA',(1,2),(0,0,0,0)).save(out/'invisible.png')
     Image.new('RGBA',(1,1),(22,22,24,145)).save(out/'disabled.png')
     shutil.copyfile(ROOT/'assets/brand/freqheads-logo.png',out/'freqheads-logo.png')
-    chev=Image.new('RGBA',(32,24));ImageDraw.Draw(chev).line((3,5,16,18,29,5),fill=(246,245,240,255),width=4);chev.save(out/'chevron.png')
+    chev=Image.new('RGBA',(32,24));ImageDraw.Draw(chev).line((3,5,16,22,29,5),fill=(246,245,240,255),width=4);chev.save(out/'chevron.png')
     telemetry_strips(out)
     defs=[];bindings=[];tabs=[];contracts=[]
     def define(key,children,actions=(),ignore=False):defs.append((key,u.component_definition(list(actions),children,'00000000',ignore_mouse=ignore)))
@@ -111,7 +112,7 @@ def build(name):
     def knob(children,id,x,y,w=232,h=224,size=136):
         idx=P[id];p=specs[idx];bipolar=p.get('min',0)<0 and p.get('max',0)>0 and p.get('default')==0
         key=f'control-{id}-{w}-{h}'
-        child=[u.focus_child(STYLE,(w,h)),label('caption',p['name'].upper(),rect(0,0,w,36),24,center=True),label('value',None,rect(0,38,w,44),32,kind='Value',center=True,param=None),u.entry('metal knob','Knob',u.knob_filmstrip_data(f'knob-{size}-{"bi" if bipolar else "uni"}.png',FRAMES),rect((w-size)//2,84,size,size),'No','Show','Always')]
+        child=[u.focus_child(STYLE,(w,h)),label('caption',(p['name'].upper() if w>200 else p['name'].upper().replace('LAYER 1 ','').replace('LAYER 2 ','')),rect(0,0,w,36),24,center=True),label('value',None,rect(0,38,w,44),32,kind='Value',center=True,param=None),u.entry('metal knob','Knob',u.knob_filmstrip_data(f'{"violet-" if id.endswith("2") else ""}knob-{size}-{"bi" if bipolar else "uni"}.png',FRAMES),rect((w-size)//2,84,size,size),'No','Show','Always')]
         define(key,child,u.control_actions('knob overlay bipolar' if bipolar else 'knob overlay'))
         children.append(component(key,idx,rect(x,y,w,h)));bindings.append((id,[x,y,w,h]))
     def dropdown(children,id,x,y,w=928,h=72):
@@ -140,9 +141,8 @@ def build(name):
         text(children,'MIC',52,y+12,76,40,24);children.append(pic('mic meter','meter.png',rect(132,y+20,264,24),P['input_peak'],FRAMES))
         text(children,'INST',508,y+12,76,40,24);children.append(pic('instrument meter','meter.png',rect(596,y+20,264,24),P['instrument_peak'],FRAMES))
     def header(subtitle='',send=False):
-        children=[pic('surface','surface.png','0 0 1280 628'),label('product','TalkForge Send' if send else 'TalkForge','32 2 620 70',70),pic('official FreqHeads logo','freqheads-logo.png','1008 14 248 72')]
-        text(children,subtitle or 'VOCODER + TALKBOX',36,66,900,30,22,MUTED)
-        if not send:spectrum(children)
+        children=[pic('surface','surface.png','0 0 1280 628'),label('product','TalkForge Send' if send else 'TalkForge','28 6 620 56',52),pic('official FreqHeads logo','freqheads-logo.png','1008 14 248 72')]
+        text(children,subtitle or 'VOICE RESYNTHESIZER',30,58,900,26,22,MUTED)
         return children
     def add_tab(title,children,mapping,groups):
         tabs.append(O(('version',1),('tabName',title),('fnKeyIndex',len(tabs)),('fnKeySubIndex',0),('componentDefinition',u.component_definition([],children,STYLE['background'])),('qlinkBoundsData',[rect(*r) for r in groups])))
@@ -156,37 +156,49 @@ def build(name):
         bindings_map=O(('Tab',len(tabs)),('SubTab',1),('Bank Direction','RowTopDown'),('Q-Links',bindings_map));return bindings_map
     qlinks=[]
     if name=='TalkForge':
-        c=header();text(c,'PROGRAM',40,104,900,36,24);dropdown(c,'mode',40,144)
-        for id,x in [('mic',56),('instrument',368),('output',680)]:knob(c,id,x,256,w=272,h=268,size=176)
-        meters(c)
-        qlinks.append(add_tab('MAIN',c,['mic','instrument','output',None,'mode'],[[48,248,912,284],[32,96,944,128]]))
-        c=header('VOICE / INPUT CONDITIONING');text(c,'SOURCE: TALKFORGE SEND',40,112,560,40);dynamic(c,'connection',624,112,360,40)
-        wave(c);toggle(c,'conditioning',280,320)
-        for i,id in enumerate(['high_pass','gate','attack','release']):knob(c,id,40+i*240,396,h=224,size=136)
-        dim(c,'conditioning',32,388,968,236)
-        qlinks.append(add_tab('VOICE',c,['high_pass','gate','attack','release','conditioning'],[[32,388,968,236],[272,312,456,76]]))
-        c=header('INSTRUMENT / CARRIER');text(c,'SOURCE: PLUGIN INPUT',40,112,800,40)
-        wave(c,'carrier');toggle(c,'pre_shaping',280,320)
-        for i,id in enumerate(['low_cut','high_cut','drive','tone']):knob(c,id,40+i*240,396,h=224,size=136)
-        dim(c,'pre_shaping',32,388,968,236)
-        qlinks.append(add_tab('CARRIER',c,['low_cut','high_cut','drive','tone','pre_shaping'],[[32,388,968,236],[272,312,456,76]]))
-        c=header('FORMANT / ADVANCED SHAPING');toggle(c,'shaping',552,112)
-        graph=Image.new('RGBA',(960,176));d=ImageDraw.Draw(graph);panel(d,(1,1,958,174))
-        for x in [80,320,640,880]:d.line((x,20,x,144),fill=(65,65,69),width=1)
-        for y in [48,96,144]:d.line((24,y,936,y),fill=(65,65,69),width=1)
-        # Neutral analysis guide; the eventual response renderer is an engine hook.
-        d.line((24,110,936,110),fill=(205,205,210),width=2)
-        graph.save(out/'response.png');c.append(pic('neutral formant guide','response.png','32 196 960 176'))
-        text(c,'200 Hz',64,332,180,32,22,MUTED);text(c,'1 kHz',448,332,180,32,22,MUTED);text(c,'5 kHz',800,332,180,32,22,MUTED)
-        for i,id in enumerate(['shift','tilt','emphasis','smoothing']):knob(c,id,40+i*240,396,h=224,size=136)
-        dim(c,'shaping',32,388,968,236)
-        qlinks.append(add_tab('FORMANT',c,['shift','tilt','emphasis','smoothing','shaping'],[[32,388,968,236],[544,104,456,80]]))
-        c=header('AUDIO ROUTING');text(c,'VOICE RECEIVE',40,112,440,36);text(c,'INSTRUMENT SOURCE',536,112,440,36)
-        dropdown(c,'bus',40,160,440);panel_image(c,'instrument-source',536,160,440,72);text(c,'PLUGIN INPUT',560,176,400,40,28)
-        text(c,'STATUS',40,252,440,36);dynamic(c,'connection',40,292,928,40,30)
-        text(c,'MISSING VOICE',40,356,928,36);dropdown(c,'missing',40,400)
-        meters(c)
-        qlinks.append(add_tab('CONF',c,['bus','missing'],[[32,152,944,328]]))
+        c=header()
+        for id,x in [('voice_source',24),('note_source',448),('synth_source',872)]:
+            text(c,specs[P[id]]['name'].upper(),x,98,384,30,22);dropdown(c,id,x,132,384,64)
+        for k,x in [(1,24),(2,752)]:
+            panel_image(c,f'layer-{k}',x,220,504,312)
+            text(c,f'RESYNTH {k}',x+24,230,456,40,30,'ffe56389' if k==1 else 'ffb392d1')
+            for j,id in enumerate([f'tune{k}',f'formant{k}',f'level{k}']):knob(c,id,x+8+j*164,286,w=160,h=232,size=128)
+        text(c,'VOICE PRINT',548,228,184,40,22,center=True)
+        for i in range(16):c.append(pic(f'voice print {i}','spectrum.png',rect(550+i*11,296,8,190),P[f'band_{i}'],FRAMES))
+        dynamic(c,'detected_note',552,492,176,36,26,center=True)
+        text(c,'DETECTED NOTE',548,536,188,28,22,MUTED,True)
+        text(c,'VOICE',32,572,92,32,22);c.append(pic('voice level','meter.png',rect(128,576,264,24),P['input_peak'],FRAMES))
+        text(c,'OUTPUT',856,572,112,32,22);c.append(pic('output level','meter.png',rect(984,576,264,24),P['output_peak'],FRAMES))
+        qlinks.append(add_tab('MAIN',c,['tune1','formant1','level1',None,'tune2','formant2','level2',None,'voice_source','note_source','synth_source'],[[16,212,520,328],[744,212,520,328],[16,94,1248,110]]))
+        def bank_page(title,subtitle,rows,top=None):
+            c=header(subtitle);mapping=[];bounds=[]
+            if top:
+                for id,x in top:
+                    text(c,specs[P[id]]['name'].upper(),x,90,592,22,22);dropdown(c,id,x,112,592,64)
+                start=180;step=216;size=128;h=216
+            else:start=132;step=240;size=136;h=224
+            for row,ids in enumerate(rows):
+                for col,id in enumerate(ids):knob(c,id,24+col*312,start+row*step,w=296,h=h,size=size)
+                mapping+=ids;bounds.append([16,start+row*step,1248,h])
+            if top:mapping+=[id for id,x in top];bounds.append([16,88,1248,90])
+            qlinks.append(add_tab(title,c,mapping,bounds))
+        bank_page('VOICE','INPUT / DETECTION / ARTICULATION',[
+            ['mic','high_pass','gate','tracking'],['attack','release','sibilance','glide']])
+        bank_page('SYNTH','DUAL CARRIERS / OSCILLATOR SHAPE',[
+            ['fine1','width1','pan1','tune1'],['fine2','width2','pan2','tune2']], [('wave1',24),('wave2',664)])
+        c=header('NOTE MAPPER / HARMONY / ARP - MPC: VOICE OR FIXED NOTES')
+        for id,x,y in [('note_source',24,132),('root',664,132),('scale',24,234),('chord',664,234),('arp',24,336),('synth_source',664,336)]:
+            text(c,specs[P[id]]['name'].upper(),x,y-28,592,28,22);dropdown(c,id,x,y,592,64)
+        for j,id in enumerate(['fixed_note','glide','arp_rate','tracking']):knob(c,id,24+j*312,410,w=296,h=216,size=128)
+        qlinks.append(add_tab('NOTES',c,['fixed_note','glide','arp_rate','tracking','note_source','root','scale','chord','arp','synth_source'],[[16,402,1248,224],[16,98,1248,308]]))
+        bank_page('MOD','FORMANT FILTER / MOVEMENT',[
+            ['focus','resonance','speed','dynamics'],['lfo_rate','lfo_depth','env_depth','formant2']], [('lfo_target',24),('synth_source',664)])
+        c=header('MIXER / ROUTING')
+        for id,x in [('voice_source',24),('bus',664)]:
+            text(c,specs[P[id]]['name'].upper(),x,90,592,22,22);dropdown(c,id,x,112,592,64)
+        for row,ids in enumerate([['dry_voice','dry_synth','wet','output'],['sibilance','level1','level2','instrument']]):
+            for j,id in enumerate(ids):knob(c,id,24+j*312,180+row*216,w=296,h=216,size=128)
+        qlinks.append(add_tab('MIX',c,['dry_voice','dry_synth','wet','output','sibilance','level1','level2','instrument','voice_source','bus'],[[16,180,1248,216],[16,396,1248,216],[16,88,1248,90]]))
     else:
         c=header('VOICE ROUTING',True);text(c,'DESTINATION',40,112,928,36);dropdown(c,'bus',40,156)
         text(c,'STATUS',40,248,200,36);dynamic(c,'connection',264,248,712,36,28)

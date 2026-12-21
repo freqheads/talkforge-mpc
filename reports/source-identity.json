@@ -1,0 +1,15 @@
+{
+  "dsp_lab": {
+    "package": "freqheads-dsp-lab",
+    "version": "1.2.0.dev0",
+    "source_commit": "f906814e050092c38eed96af452b7ef5feb0c67e"
+  },
+  "source_files": {
+    "common/Resynth.h": "94a9c47ead7e4208176a2a779c2a88e78299f2c0ef3abeb8cb770ba26e4b67c5",
+    "plugins/TalkForge/src/TalkForge.cpp": "176327c84c580ffee4f48e07cf37a4e46ecd5c32c1d24c375277fa7a15ee61d5",
+    "comparison/render_vst2.cpp": "34fb936652ca2eba382ab8f09d37a24459878524d5d0fddcd034a2981154ce00",
+    "comparison/ovox.py": "4773abb8b350ba8d20552c419646e062a79dc329429fccecc80160d057d7df80",
+    "comparison/neutral-profile.json": "1d1ff8de966073901c4d9d3de04db523dc6b9f30878a9da990d10d9985879ca8"
+  },
+  "note": "Reports were acquired from the uncommitted development tree; full source hashes, candidate hashes and raw control readbacks identify the cohort."
+}

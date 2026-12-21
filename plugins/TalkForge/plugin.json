@@ -1,7 +1,7 @@
 {
   "name": "TalkForge",
   "manufacturer": "FreqHeads",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "sdk-version": "1.2",
   "format": "vst2",
   "kind": "effect",
@@ -16,12 +16,12 @@
       "label": "Mic"
     },
     {
-      "parameter": 2,
-      "label": "Inst"
+      "parameter": 114,
+      "label": "Tune1"
     },
     {
-      "parameter": 3,
-      "label": "Mode"
+      "parameter": 116,
+      "label": "Formant1"
     }
   ],
   "shiftKnobs": [
@@ -40,7 +40,7 @@
   ],
   "file32": "VST/talkforge-arm32.so",
   "file64": "VST/talkforge-arm64.so",
-  "description": "Two-plugin voice routing and Talker-inspired DSP skeleton; not a matched emulation.",
+  "description": "Voice-driven dual-layer resynthesis; experimental OVox comparison target.",
   "author": "FreqHeads",
   "url": "https://github.com/freqheads/talkforge-mpc",
   "license": "MIT"

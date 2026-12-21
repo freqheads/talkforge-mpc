@@ -1,25 +1,12 @@
-# DSP roadmap and fidelity boundary
+# OVox-oriented roadmap and fidelity boundary
 
-The six mode names and documented workflows guide this project; a generic vocoder is not evidence of a Talker sound match. The current engine is intentionally a skeleton.
+0.2 replaces the 0.1 envelope-only Talker skeleton with actual experimental voice-driven synthesis. The new target is OVox-like articulation and sound design. Matching control categories is not evidence of matching sound.
 
-| Mode | Intended target behavior | Current implementation |
-| --- | --- | --- |
-| NuVo | Intelligible talking instrument from voice and carrier | Diagnostic amplitude follower only |
-| NuWah | Instrument-driven vocal-like auto-wah | Same diagnostic follower; instrument-only behavior TODO |
-| TazMania | Noise-based voice effect and gated instrument return | Noise synthesis and gating TODO |
-| TalkBox | Vocoder coloration resembling classic talkboxes | Analysis, synthesis and program EQ TODO |
-| Alien | Distinctive alien/old-style vocoder coloration | Mode-specific processing TODO |
-| AutoTalk | Switch between vocoded and dry instrument as voice starts/stops | Voice detection and switching TODO |
+1. Capture actual OVox Stereo V17 with explicit controls/readbacks. Start with one Classic layer, dry voice/synth/FX/correction/modulation disabled, then measure transpose, formant ±6, filter Q/speed and amplitude transitions independently. Preserve raw timing and failed runs.
+2. Separate oscillator coloration from the spectral transfer. The current PolyBLEP shapes and 32-band bank will not recreate ORS merely by choosing similar knob values. Tune only against frozen inputs and retained unfitted metrics.
+3. Expand the fixtures from diagnostic harmonic vowels, tones, noise and silence to representative human vocals and paired external carriers. Check consonants, breathiness, pitch glides, register boundaries, silence transitions and transients.
+4. Improve pitch confidence, note transitions and voiced/unvoiced handling; add real syllable/sibilance detection. Measure onset and tracking delay rather than subtracting an arbitrary latency.
+5. Add layer-specific analysis dynamics, richer oscillator shaping, ADSRs and modulation routing. Add correction, character models or FX only as separately measured features; controls must remain honest about implemented behavior.
+6. Qualify CPU, memory, automation, save/reload, MIDI routing and six-page navigation on MPC ARM32/ARM64 hardware. Validate Send ordering, export and multi-instance behavior.
 
-Primary public reference: DigiTech's [Talker product retrospective](https://digitech.com/vintage-product-spotlight-digitech-talker/). No unpublished algorithm or band-count claims are made.
-
-Next steps:
-
-1. Validate dual-plugin transport on the actual MPC, including rendering order, live monitoring, save/reload, duplicated projects and export.
-2. Capture matched vocal/carrier pairs through a real Talker for every mode, level, silence transition and input transient.
-3. Implement analysis/synthesis stages behind the existing engine boundary and determine their character from measured responses and listening tests.
-4. Implement each mode's EQ, excitation, gate, envelope timing and dry-return behavior, with equal-level comparisons.
-5. Add optional input conditioning and formant extensions independently; keep them disabled in original-program comparisons.
-6. Benchmark CPU on the target hardware and verify sample-aligned routing / latency compensation as needed.
-
-Until then, do not label builds as faithful recreations, calibrated matches or ready for live production.
+No universal fidelity threshold has been set. Reports are baselines until a listening criterion and objective tolerance are recorded. No claim of a calibrated OVox match, Waves algorithm equivalence or production-ready device performance is made.

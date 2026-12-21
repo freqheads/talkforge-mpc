@@ -10,7 +10,7 @@ using namespace controls;
 class TalkForgeSend final : public mpc::Plugin {
 public:
     TalkForgeSend():mpc::Plugin(info()){controls::declare(*this);}
-    static mpc::PluginInfo info(){mpc::PluginInfo p;p.name="TalkForge Send";p.vendor="FreqHeads";p.uniqueId=MPC_FOURCC('F','K','F','L');p.version=100;p.numInputs=p.numOutputs=2;return p;}
+    static mpc::PluginInfo info(){mpc::PluginInfo p;p.name="TalkForge Send";p.vendor="FreqHeads";p.uniqueId=MPC_FOURCC('F','K','F','L');p.version=200;p.numInputs=p.numOutputs=2;return p;}
     void prepare(double rate,int maxBlock) override {
         rate_=rate;mono_.assign(std::max(maxBlock,512),0.f);analysis_.prepare(rate);
         gain_.setTime(10,rate);thru_.setTime(5,rate);reset();

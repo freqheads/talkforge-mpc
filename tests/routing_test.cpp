@@ -1,6 +1,7 @@
 // Native integration: separate DSOs, shared voice bus, actual VST entry points.
 #include "mpc_vst2_abi.h"
 #include "../common/VoiceBus.h"
+#include "../plugins/TalkForge/src/Parameters.h"
 #include <dlfcn.h>
 #include <algorithm>
 #include <array>
@@ -55,17 +56,18 @@ static void busUnitTests(){
 int main(int argc,char** argv){
     assert(argc==3);busUnitTests();
     Plugin send(argv[1]),main(argv[2]);
+    main.set(controls::voice_source,1);main.set(controls::synth_source,1);
     assert(send.e->uniqueID!=main.e->uniqueID);assert(main.e->numPrograms==6);
     std::array<float,512> vl{},vr{},il{},ir{};
     // Main-only receive defaults to silence rather than leaking a dry instrument.
     std::fill(il.begin(),il.end(),.2f);std::fill(ir.begin(),ir.end(),.2f);main.process(il.data(),ir.data(),512);assert(allZero(il.data(),512));
     // Send uses parameter 0 as a harmless smoothed gain. Track Mute is index 2.
     for(int block=0;block<100;++block){
-        for(int i=0;i<512;++i){vl[i]=vr[i]=.35f*std::sin(float(i+block*512)*.07f);il[i]=ir[i]=.2f;}
+        for(int i=0;i<512;++i){vl[i]=vr[i]=.35f*std::sin(float(i+block*512)*.07f);il[i]=ir[i]=.2f*std::sin(float(i+block*512)*.09f);}
         send.process(vl.data(),vr.data(),512);assert(allZero(vl.data(),512));
         main.process(il.data(),ir.data(),512);
     }
-    assert(il[100]>0);assert(main.get(22)>0); // Input Peak telemetry is driven by actual voice
+    assert(std::any_of(il.begin(),il.end(),[](float v){return std::fabs(v)>1e-6f;}));assert(main.get(22)>0); // Input Peak telemetry is driven by actual voice
     auto saved=main.state();main.set(1,.1f);main.call(effSetChunk,0,saved.size(),saved.data());assert(std::fabs(main.get(1)-54.f/84.f)<.0001f);
     // Telemetry is truly read-only, and not saved as project automation/state.
     int meter=22;assert(main.call(effVendorSpecific,0x4D506373,4,&meter)==1);
@@ -74,7 +76,7 @@ int main(int argc,char** argv){
     // Different bus -> no vocal; recovery after selecting the same bus.
     main.set(4,1.f);std::fill(il.begin(),il.end(),.2f);std::fill(ir.begin(),ir.end(),.2f);main.process(il.data(),ir.data(),32);assert(allZero(il.data(),32));
     main.set(4,0);
-    // All six modes selectable and persistent; currently diagnostic skeletons.
+    // All six modes selectable and persistent; legacy mode index retained for 0.1 state compatibility.
     for(int mode=0;mode<6;++mode){main.set(3,float(mode)/5.f);auto chunk=main.state();main.set(3,0);main.call(effSetChunk,0,chunk.size(),chunk.data());assert(std::fabs(main.get(3)-float(mode)/5.f)<.0001f);}
     // THRU passes local stereo voice while the send continues independently.
     send.set(2,1);
